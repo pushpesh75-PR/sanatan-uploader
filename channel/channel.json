@@ -1,7 +1,7 @@
 {
  "channel": {
   "kind": "youtube#channel",
-  "etag": "dmQcpHZKHPz6ixc_xmapDwjc8rE",
+  "etag": "h7XWvNgy9B0vQ7HJTG2SCZtnOYg",
   "id": "UC2WozyXJURXw3zCGNJ32pgw",
   "snippet": {
    "title": "TheSanatanBeats",
@@ -33,22 +33,22 @@
    "country": "AE"
   },
   "statistics": {
-   "viewCount": "140939",
-   "subscriberCount": "191",
+   "viewCount": "141555",
+   "subscriberCount": "195",
    "hiddenSubscriberCount": false,
-   "videoCount": "88"
+   "videoCount": "92"
   },
   "topicDetails": {
    "topicIds": [
+    "/m/04rlf",
     "/m/06bvp",
     "/m/028sqc",
-    "/m/04rlf",
     "/m/098wr"
    ],
    "topicCategories": [
+    "https://en.wikipedia.org/wiki/Music",
     "https://en.wikipedia.org/wiki/Religion",
     "https://en.wikipedia.org/wiki/Music_of_Asia",
-    "https://en.wikipedia.org/wiki/Music",
     "https://en.wikipedia.org/wiki/Society"
    ]
   },
@@ -74,6 +74,13 @@
   }
  },
  "playlists": [
+  {
+   "id": "PLKj23dJL2qBw",
+   "title": "काल भैरव जयंती 2026 | Kaal Bhairav",
+   "description": "",
+   "count": 1,
+   "privacy": "public"
+  },
   {
    "id": "PLLp8hsN6wLiI",
    "title": "एकादशी 2026 | Ekadashi 2026",
