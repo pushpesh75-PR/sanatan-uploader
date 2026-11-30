@@ -1,0 +1,32 @@
+name: Align lyrics
+on:
+  push:
+    branches: ["align/**"]
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install -q demucs soundfile faster-whisper
+      - run: |
+          set -e
+          N=${GITHUB_REF_NAME#align/}; mkdir -p alout
+          python -m demucs --two-stems=vocals -n htdemucs -o /tmp/dm align_in/song.mp3
+          V=$(find /tmp/dm -name vocals.wav | head -1)
+          ffmpeg -v error -y -i "$V" -ac 1 -ar 16000 /tmp/voc16.wav
+          cp /tmp/voc16.wav alout/vocals16.wav
+          ffmpeg -v error -y -i "$V" -c:a libmp3lame -b:a 128k alout/vocals.mp3
+          python align_run.py /tmp/voc16.wav alout/words.json
+      - if: always()
+        run: |
+          git config user.name "uploader-bot"; git config user.email "uploader-bot@users.noreply.github.com"
+          N=${GITHUB_REF_NAME#align/}; mkdir -p alout
+          git checkout --orphan tmp; git rm -rqf --cached .; git add alout; git commit -qm "align $N" || true; git push -f origin HEAD:refs/heads/alout-$N
