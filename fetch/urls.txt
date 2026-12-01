@@ -1,3 +1,5 @@
-th_woman https://user-assets.renderplatform.com/preview/4b241b63-073a-4b0f-b14a-bd1e026d23e1.jpg
-th_surya https://user-assets.renderplatform.com/preview/b8bec5c2-b7a2-44b5-9adb-08eb9498246b.jpg
-n5 https://cdn-ny-b.videoexpress.ai/video/1793641638_6ae8cca6e4f27.mp4
+thu_brihaspati https://cdn-ny-b.videoexpress.ai/video/1796149335_6b0f1057668fd.mp4
+thu_vishnu https://cdn-ny-b.videoexpress.ai/video/1796149387_6b0f108b6e2a7.mp4
+thu_banana https://cdn-ny-b.videoexpress.ai/video/1796149435_6b0f10bb75142.mp4
+thu_thali https://cdn-ny-b.videoexpress.ai/video/1796149486_6b0f10ee223f9.mp4
+thu_tulsi https://cdn-ny-b.videoexpress.ai/video/1796149548_6b0f112cc311a.mp4
