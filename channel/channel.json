@@ -1,7 +1,7 @@
 {
  "channel": {
   "kind": "youtube#channel",
-  "etag": "J2JSTprR3eicrlrbjdXl59l5ugo",
+  "etag": "IInDmVvzqDuqm0LdpTO7GFCOzIQ",
   "id": "UC2WozyXJURXw3zCGNJ32pgw",
   "snippet": {
    "title": "TheSanatanBeats",
@@ -33,23 +33,23 @@
    "country": "AE"
   },
   "statistics": {
-   "viewCount": "141555",
-   "subscriberCount": "195",
+   "viewCount": "143312",
+   "subscriberCount": "206",
    "hiddenSubscriberCount": false,
-   "videoCount": "91"
+   "videoCount": "95"
   },
   "topicDetails": {
    "topicIds": [
+    "/m/098wr",
     "/m/04rlf",
     "/m/06bvp",
-    "/m/028sqc",
-    "/m/098wr"
+    "/m/028sqc"
    ],
    "topicCategories": [
+    "https://en.wikipedia.org/wiki/Society",
     "https://en.wikipedia.org/wiki/Music",
     "https://en.wikipedia.org/wiki/Religion",
-    "https://en.wikipedia.org/wiki/Music_of_Asia",
-    "https://en.wikipedia.org/wiki/Society"
+    "https://en.wikipedia.org/wiki/Music_of_Asia"
    ]
   },
   "status": {
@@ -74,6 +74,13 @@
   }
  },
  "playlists": [
+  {
+   "id": "PLWIEEvYG7bFE",
+   "title": "हनुमान भजन | Hanuman Bhajan",
+   "description": "",
+   "count": 1,
+   "privacy": "public"
+  },
   {
    "id": "PLAqtPVbFg9r8",
    "title": "शिव श्लोक और भजन | Shiv Shloka Bhajan",
