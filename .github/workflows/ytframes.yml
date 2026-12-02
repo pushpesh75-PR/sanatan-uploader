@@ -1,0 +1,28 @@
+name: Extract frames of our own YouTube videos
+on:
+  push:
+    branches: ["ytframes/**"]
+permissions:
+  contents: write
+jobs:
+  y:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q -U yt-dlp && sudo apt-get install -y ffmpeg >/dev/null
+      - run: |
+          mkdir -p fout
+          while read -r label id; do [ -z "$id" ] && continue
+            yt-dlp -f "bv*[height<=720]/b[height<=720]" -o "v_$label.%(ext)s" "https://www.youtube.com/watch?v=$id" 2>&1 | tail -3
+            f=$(ls v_$label.* | head -1)
+            d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f" | cut -d. -f1)
+            step=$(( d/16 )); [ $step -lt 1 ] && step=1
+            ffmpeg -loglevel error -i "$f" -vf "fps=1/$step,scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720" -q:v 3 "fout/${label}_%02d.jpg"
+            rm -f "$f"
+          done < ytdl/ids.txt
+          ls fout | wc -l
+      - if: always()
+        run: |
+          git config user.name "uploader-bot"; git config user.email "uploader-bot@users.noreply.github.com"
+          N=${GITHUB_REF_NAME#ytframes/}
+          git checkout --orphan tmp; git rm -rqf --cached .; git add fout; git commit -qm "frames $N" || true; git push -f origin HEAD:refs/heads/fout-$N
