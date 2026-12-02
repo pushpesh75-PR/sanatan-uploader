@@ -1,6 +1,0 @@
-s1 https://cdn-ny-b.videoexpress.ai/video/1796185327_6b0f9cef44082.mp4
-s2 https://cdn-ny-b.videoexpress.ai/video/1796185421_6b0f9d4d45c73.mp4
-a3 https://cdn-ny-b.videoexpress.ai/video/1796185532_6b0f9dbc2c997.mp4
-b3 https://cdn-ny-b.videoexpress.ai/video/1796185553_6b0f9dd1e4d48.mp4
-a4 https://cdn-ny-b.videoexpress.ai/video/1796185632_6b0f9e201711c.mp4
-b4 https://cdn-ny-b.videoexpress.ai/video/1796185652_6b0f9e34ba10c.mp4
