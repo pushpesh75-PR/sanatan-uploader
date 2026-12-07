@@ -1,7 +1,7 @@
 {
  "channel": {
   "kind": "youtube#channel",
-  "etag": "IInDmVvzqDuqm0LdpTO7GFCOzIQ",
+  "etag": "OO7hDtK1EeYSJSkFUsoKQsuM5Dg",
   "id": "UC2WozyXJURXw3zCGNJ32pgw",
   "snippet": {
    "title": "TheSanatanBeats",
@@ -30,13 +30,13 @@
     "title": "TheSanatanBeats",
     "description": "🚩 सनातन बीट्स में आपका स्वागत है! सनातन धर्म की भक्ति को संगीत के ज़रिए घर-घर पहुँचाने का प्रयास — हर भजन, हर बीट में भक्ति की शक्ति। 🚩\n\n🔱 शिव भजन एवं DJ भजन\n🚩 श्री राम भजन\n🦚 हनुमान जी के DJ एवं पारंपरिक भजन\n🌺 छठ पूजा एवं त्योहार विशेष गीत (दिवाली, नवरात्रि)\n🔴 Nonstop भक्ति जुकबॉक्स — पूजा, सफ़र और सुबह-शाम सुनने के लिए\n\n|| जय श्री राम || हर हर महादेव || जय बजरंगबली || जय छठी मैया ||\n\n🔔 Subscribe करें: @thesanatanbeat\n\nसंगीत व दृश्य AI tools से बनाए गए हैं; बोल पारंपरिक/मौलिक हैं।\n\n#SanatanBeats #Bhajan #HanumanDJ #ShivBhajan #RamBhajan #ChhathPujaSong #BhaktiDJ #NonstopBhajan #DevotionalSongs #JaiShreeRam #HarHarMahadev #BhaktiJukebox"
    },
-   "country": "AE"
+   "country": "IN"
   },
   "statistics": {
-   "viewCount": "143312",
-   "subscriberCount": "206",
+   "viewCount": "149147",
+   "subscriberCount": "250",
    "hiddenSubscriberCount": false,
-   "videoCount": "95"
+   "videoCount": "112"
   },
   "topicDetails": {
    "topicIds": [
@@ -64,9 +64,9 @@
    "channel": {
     "title": "TheSanatanBeats",
     "description": "🚩 सनातन बीट्स में आपका स्वागत है! सनातन धर्म की भक्ति को संगीत के ज़रिए घर-घर पहुँचाने का प्रयास — हर भजन, हर बीट में भक्ति की शक्ति। 🚩\n\n🔱 शिव भजन एवं DJ भजन\n🚩 श्री राम भजन\n🦚 हनुमान जी के DJ एवं पारंपरिक भजन\n🌺 छठ पूजा एवं त्योहार विशेष गीत (दिवाली, नवरात्रि)\n🔴 Nonstop भक्ति जुकबॉक्स — पूजा, सफ़र और सुबह-शाम सुनने के लिए\n\n|| जय श्री राम || हर हर महादेव || जय बजरंगबली || जय छठी मैया ||\n\n🔔 Subscribe करें: @thesanatanbeat\n\nसंगीत व दृश्य AI tools से बनाए गए हैं; बोल पारंपरिक/मौलिक हैं।\n\n#SanatanBeats #Bhajan #HanumanDJ #ShivBhajan #RamBhajan #ChhathPujaSong #BhaktiDJ #NonstopBhajan #DevotionalSongs #JaiShreeRam #HarHarMahadev #BhaktiJukebox",
-    "keywords": "bhajan \"hanuman bhajan\" \"devotional dj\" \"bhakti song\" \"ram bhajan\" \"shiv bhajan\" mahadev \"jai shree ram\" mantra aarti \"sanatan beats\" thesanatanbeats भजन \"हनुमान भजन\" \"राम भजन\" \"शिव भजन\" \"bhakti dj\" \"devotional song\" \"hanuman chalisa\" \"diwali song\" \"navratri song\" mahakal \"krishna bhajan\" \"bhakti remix\" \"chhath puja song\" \"chhath geet 2026\" \"hanuman dj song\" \"shiv dj bhajan\" \"nonstop bhajan jukebox\" \"bhakti jukebox\" \"diwali dj song\" \"navratri dj song\" \"bhojpuri chhath geet\" \"long drive bhajan\"",
+    "keywords": "\"sanatan dharma\" \"hindi bhajan\" \"ram bhajan\" \"hanuman bhajan\" \"shiv bhajan\" \"krishna bhajan\" \"sita ram vivah geet\" \"vivah panchami 2026\" ramcharitmanas \"stotra arth sahit\" \"mantra jaap\" aarti \"puja vidhi\" \"vrat katha\" \"sanatan beats\" thesanatanbeats \"सनातन धर्म\" \"हिंदी भजन\" \"राम भजन\" \"हनुमान चालीसा\" \"विवाह पंचमी\" \"पूजा विधि\"",
     "defaultLanguage": "en",
-    "country": "AE"
+    "country": "IN"
    },
    "image": {
     "bannerExternalUrl": "https://yt3.googleusercontent.com/Sb6Hp6yvxjM1Id25_z-YRaTz4kmMrEpemOoSFUAGQaSuLYJZS2pi-V_rA94T6OkYTwYfcwju"
@@ -74,6 +74,13 @@
   }
  },
  "playlists": [
+  {
+   "id": "PLBn4tZUX8c1g",
+   "title": "भगवद्गीता | Bhagavad Gita",
+   "description": "",
+   "count": 2,
+   "privacy": "public"
+  },
   {
    "id": "PLWIEEvYG7bFE",
    "title": "हनुमान भजन | Hanuman Bhajan",
@@ -113,7 +120,7 @@
    "id": "PLebg_Z2IgUlk",
    "title": "विवाह पंचमी 2026 | Vivah Panchami 2026",
    "description": "",
-   "count": 4,
+   "count": 9,
    "privacy": "public"
   },
   {
@@ -169,7 +176,7 @@
    "id": "PLdWXp8q8BJjk",
    "title": "भगवान विष्णु | Vishnu (देवउठनी एकादशी)",
    "description": "",
-   "count": 1,
+   "count": 2,
    "privacy": "public"
   },
   {
@@ -204,7 +211,7 @@
    "id": "PLPbtxx6Xtu80",
    "title": "भगवान हनुमान | Hanuman Bhajan",
    "description": "हनुमान भजन – सुबह की पूजा, मंगलवार और शनिवार के लिए बजरंगबली के भजन: जय बजरंगबली ढोल-ताशा DJ, भोर भई हनुमान नाम, राम लखन जानकी जय बोलो हनुमान की, सुबह का हनुमान भजन। Hanuman bhajan collection: Jai Bajrangbali dhol tasha, subah ka Hanuman bhajan, Mangalvar and Shanivar Hanuman puja songs, Jai Shri Ram Jai Hanuman.\n\n🚩 इस प्लेलिस्ट में: हनुमान जी के भजन, DJ भजन और शॉर्ट्स।\n\nसनातन बीट्स चैनल को सब्सक्राइब करें। जय श्री राम, जय हनुमान! 🙏\n\n#HanumanBhajan #JaiBajrangbali #HanumanJi #MangalwarBhajan #JaiShriRam #SanatanBeats",
-   "count": 3,
+   "count": 10,
    "privacy": "public"
   },
   {
@@ -218,7 +225,7 @@
    "id": "PLL6a3c4D7VgU",
    "title": "भगवान राम | Ram Bhajan, Ram Dhun",
    "description": "राम भजन – श्री राम के सबसे सुंदर भजन और गीत: राम आएँगे, दीप जलाओ रे राम आएँगे, अयोध्या दिवाली राम भजन, जय श्री राम। Shri Ram bhajan collection: Ram Aayenge Diwali song, Ayodhya Diwali Ram bhajan, Ram Siya Ram, Jai Shri Ram devotional songs by Sanatan Beats.\n\n🏹 इस प्लेलिस्ट में: राम आएँगे दिवाली सॉन्ग 2026, 14 साल बाद अयोध्या लौटे श्री राम, राम सीता लक्ष्मण के भजन और शॉर्ट्स।\n\nसनातन बीट्स चैनल को सब्सक्राइब करें और रोज़ नए भजन सुनें। 🙏\n\n#RamBhajan #JaiShriRam #RamAayenge #AyodhyaDiwali #राम_भजन #SanatanBeats",
-   "count": 5,
+   "count": 8,
    "privacy": "public"
   },
   {
