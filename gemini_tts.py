@@ -17,6 +17,7 @@ def tts(text, voice, model):
             msg = getattr(e, "read", lambda: b"")().decode()[:300] if hasattr(e, "read") else str(e)
             print("retry", a, msg)
             if "quota" in msg.lower() and "exceeded" in msg.lower(): return None
+            if "free tier is not available" in msg or '"code": 403' in msg: return None
             time.sleep(20 * (a + 1))
     print("::error::gemini quota/err, stopping; partial outputs kept"); return None
 name = sys.argv[1]; os.makedirs("ttsout", exist_ok=True)
