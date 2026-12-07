@@ -2,7 +2,7 @@
 Style prompt (storyteller) is prepended. Key from env GEMINI_API_KEY only."""
 import os, sys, glob, json, base64, wave, time, urllib.request, re
 KEY = os.environ["GEMINI_API_KEY"]
-STYLE = os.environ.get("TTS_STYLE", "Read aloud in Hindi like a warm, emotional, experienced Indian kathavachak telling a devotional story to a family: natural flowing pace, gentle pauses at commas and full stops, soft and heartfelt, never robotic, never rushed:")
+STYLE = os.environ.get("TTS_STYLE", "Speak in Hindi in a VERY DEEP, heavy, resonant, low-pitched adult male baritone voice, like a wise old guru giving a solemn upadesh (spiritual sermon). Calm, grave, authoritative and full of conviction. Measured, unhurried pace with meaningful pauses at commas and full stops, but not slow-motion. Recite the Sanskrit shloka slowly and clearly in a chanting, devotional tone with correct Sanskrit pronunciation. Never cheerful, never robotic, no sing-song. Read exactly the following text:")
 def tts(text, voice, model):
     body = {"contents": [{"parts": [{"text": STYLE + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
