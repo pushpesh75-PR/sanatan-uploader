@@ -38,30 +38,31 @@ FALLBACK = ["जय श्री कृष्ण 🙏", "आपका स्न�
             "आपके शब्द पढ़कर अच्छा लगा 🙏"]
 
 
+MODELS = [m for m in [os.environ.get("GEMINI_MODEL"), "gemini-2.5-flash-lite", "gemini-3.1-flash-lite", "gemini-2.5-flash"] if m]
+GOOD = []
+
+
 def gemini(text, author):
     if not KEY:
         return None
     body = {"system_instruction": {"parts": [{"text": PERSONA}]},
             "contents": [{"parts": [{"text": f"दर्शक का नाम: {author}\nउसकी comment: {text}"}]}],
             "generationConfig": {"temperature": 0.9, "maxOutputTokens": 600}}
-    req = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={KEY}",
-        data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
-    try:
-        r = json.load(urllib.request.urlopen(req, timeout=30))
-        t = r["candidates"][0]["content"]["parts"][0]["text"].strip()
-        return t[:300] if t else None
-    except Exception as e:
-        print("::warning::gemini failed:", str(e)[:150])
-        global _LISTED
-        if not _LISTED:
-            _LISTED = True
-            try:
-                m = json.load(urllib.request.urlopen(f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key={KEY}", timeout=30))
-                print("MODELS:", [x["name"] for x in m.get("models", []) if "generateContent" in x.get("supportedGenerationMethods", [])])
-            except Exception as e2:
-                print("::warning::list models failed:", str(e2)[:100])
-        return None
+    for m in (GOOD or MODELS):
+        req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent?key={KEY}",
+            data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+        try:
+            r = json.load(urllib.request.urlopen(req, timeout=15))
+            t = r["candidates"][0]["content"]["parts"][0]["text"].strip()
+            if t:
+                if not GOOD:
+                    GOOD.append(m)
+                    print("model ok:", m)
+                return t[:300]
+        except Exception as e:
+            print(f"::warning::gemini {m} failed:", str(e)[:100])
+    return None
 
 
 def due(cid, age_min):
