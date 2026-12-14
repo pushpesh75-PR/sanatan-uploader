@@ -13,7 +13,7 @@ MIN_AGE = int(os.environ.get("MIN_AGE", "5"))
 MAX_AGE = int(os.environ.get("MAX_AGE", "10"))
 MAX_DAYS = 3                 # never reply to comments older than this
 MAX_PER_RUN = 8
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
 KEY = os.environ.get("GEMINI_API_KEY_2", "")
 _LISTED = False
 
@@ -43,7 +43,7 @@ def gemini(text, author):
         return None
     body = {"system_instruction": {"parts": [{"text": PERSONA}]},
             "contents": [{"parts": [{"text": f"दर्शक का नाम: {author}\nउसकी comment: {text}"}]}],
-            "generationConfig": {"temperature": 0.9, "maxOutputTokens": 120}}
+            "generationConfig": {"temperature": 0.9, "maxOutputTokens": 600}}
     req = urllib.request.Request(
         f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent?key={KEY}",
         data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
