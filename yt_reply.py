@@ -15,6 +15,7 @@ MAX_DAYS = 3                 # never reply to comments older than this
 MAX_PER_RUN = 8
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 KEY = os.environ.get("GEMINI_API_KEY_2", "")
+_LISTED = False
 
 SKIP_WORDS = re.compile(r"(http|www\.|\.com|telegram|whatsapp|subscribe karo|sub4sub|click here|loan|casino|bet\b)", re.I)
 SENSITIVE = re.compile(r"(gaali|chutiya|madarchod|bhosd|\bgand|randi|fake|jhooth|jhuth|scam|copyright|strike|"
@@ -52,6 +53,14 @@ def gemini(text, author):
         return t[:300] if t else None
     except Exception as e:
         print("::warning::gemini failed:", str(e)[:150])
+        global _LISTED
+        if not _LISTED:
+            _LISTED = True
+            try:
+                m = json.load(urllib.request.urlopen(f"https://generativelanguage.googleapis.com/v1beta/models?pageSize=100&key={KEY}", timeout=30))
+                print("MODELS:", [x["name"] for x in m.get("models", []) if "generateContent" in x.get("supportedGenerationMethods", [])])
+            except Exception as e2:
+                print("::warning::list models failed:", str(e2)[:100])
         return None
 
 
