@@ -1,7 +1,7 @@
 {
  "channel": {
   "kind": "youtube#channel",
-  "etag": "Te-0VmUtN2iCBconkACndllXSCY",
+  "etag": "heQNl7gw8SQOx77hZLAmaEKnsis",
   "id": "UC2WozyXJURXw3zCGNJ32pgw",
   "snippet": {
    "title": "TheSanatanBeat",
@@ -41,15 +41,15 @@
   "topicDetails": {
    "topicIds": [
     "/m/098wr",
-    "/m/04rlf",
+    "/m/028sqc",
     "/m/06bvp",
-    "/m/028sqc"
+    "/m/04rlf"
    ],
    "topicCategories": [
     "https://en.wikipedia.org/wiki/Society",
-    "https://en.wikipedia.org/wiki/Music",
+    "https://en.wikipedia.org/wiki/Music_of_Asia",
     "https://en.wikipedia.org/wiki/Religion",
-    "https://en.wikipedia.org/wiki/Music_of_Asia"
+    "https://en.wikipedia.org/wiki/Music"
    ]
   },
   "status": {
