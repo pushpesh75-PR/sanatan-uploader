@@ -1,0 +1,2 @@
+#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+और एक दिन सचमुच, प्रभु श्रीराम और लक्ष्मण जी चलकर उसकी कुटिया तक आ पहुँचे।

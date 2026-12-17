@@ -1,0 +1,2 @@
+#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+रोज़ वह रास्ता बुहारती, फूल बिछाती, और अपने हाथों से बेर चुनकर रखती।

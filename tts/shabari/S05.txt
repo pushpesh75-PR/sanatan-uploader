@@ -1,0 +1,2 @@
+#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+शबरी की आँखों से आँसू बह निकले। वह हर बेर चखती, और जो मीठा होता, वही प्रभु को देती।
