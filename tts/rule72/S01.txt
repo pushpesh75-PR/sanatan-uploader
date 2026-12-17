@@ -1,0 +1,10 @@
+#gemini voice=Kore model=gemini-3.1-flash-tts-preview
+Invest ten thousand dollars at eight percent a year. How much do you have after thirty years? A simple guess gives about thirty-four thousand. The real answer is over one hundred thousand. The reason is compound interest.
+
+Simple interest only pays on your original money. Compound interest pays on your original money, plus all the interest you have already earned. Your gains start earning gains.
+
+Here is a shortcut called the Rule of 72. Divide seventy-two by your yearly return, and you get the years it takes to double. At eight percent, that is nine years. So ten thousand becomes twenty thousand, and in eighteen years, about forty thousand.
+
+The secret ingredient is not a big starting amount. It is time. Starting early beats starting big.
+
+This video is for education only, and is not financial advice. Returns are never guaranteed, and real markets go up and down.
