@@ -1,0 +1,12 @@
+#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+Twice a day, the ocean rises and falls. Why? The answer is the Moon.
+
+The Moon's gravity pulls on Earth, and the water, free to move, is pulled the most. On the side facing the Moon, the ocean bulges toward it.
+
+But here is the surprise: there is a second bulge on the opposite side. Gravity weakens with distance, so the Moon pulls the near water hardest, Earth's solid body less, and the far water least. That stretching creates two bulges.
+
+As Earth spins, your coastline passes through both of them every day. That means two high tides and two low tides, about twelve hours and twenty-five minutes apart.
+
+The Sun joins in too. At new Moon and full Moon, the Sun and Moon line up, giving us strong spring tides. At the quarter Moons, they pull at right angles, and tides are weaker. These are called neap tides.
+
+So next time you watch waves roll in, you are watching the Moon at work.
