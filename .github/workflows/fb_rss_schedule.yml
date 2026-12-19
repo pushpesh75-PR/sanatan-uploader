@@ -1,0 +1,52 @@
+name: Update FB RSS Feed on Schedule
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-due:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update fb_feed.xml with due items
+        run: |
+          python3 - <<'PY'
+          import datetime, html, json
+          now = datetime.datetime.now(datetime.timezone.utc)
+          items = json.load(open("fb_queue.json", encoding="utf-8"))
+          due = [x for x in items if datetime.datetime.fromisoformat(x["publish_at_utc"].replace("Z", "+00:00")) <= now]
+          xml_items = []
+          for x in reversed(due):
+              pub = datetime.datetime.fromisoformat(x["publish_at_utc"].replace("Z", "+00:00")).strftime("%a, %d %b %Y %H:%M:%S +0000")
+              xml_items.append(f"""    <item>
+            <guid isPermaLink="false">{html.escape(x['guid'])}</guid>
+            <title>{html.escape(x['title'])}</title>
+            <link>{html.escape(x['video_url'])}</link>
+            <description>{html.escape(x['description'])}</description>
+            <pubDate>{pub}</pubDate>
+          </item>""")
+          rss = f"""<?xml version="1.0" encoding="UTF-8"?>
+          <rss version="2.0">
+            <channel>
+              <title>TheSanatanBeat Facebook Feed</title>
+              <link>https://youtube.com/@thesanatanbeat</link>
+              <description>Scheduled Facebook Page videos</description>
+          {chr(10).join(xml_items)}
+            </channel>
+          </rss>
+          """
+          open("fb_feed.xml", "w", encoding="utf-8").write(rss)
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "sanatan-bot"
+          git config user.email "bot@sanatanbeats.local"
+          if ! git diff --quiet fb_feed.xml; then
+            git add fb_feed.xml
+            git commit -m "Update fb_feed.xml for due items"
+            git push
+          fi
