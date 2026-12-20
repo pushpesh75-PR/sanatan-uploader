@@ -4,12 +4,5 @@
     <title>TheSanatanBeats Instagram Feed</title>
     <link>https://youtube.com/@thesanatanbeat</link>
     <description>Automated feed for TheSanatanBeats Instagram Feed</description>
-    <item>
-      <title>Sample</title>
-      <description>Sample IG Reel Caption</description>
-      <link>https://github.com/pushpesh75-PR/sanatan-uploader/releases/download/fb-media-temp/FINAL_SHIVA_SHORT.mp4</link>
-      <guid isPermaLink="false">ig-sample-mapping-only</guid>
-      <pubDate>Sun, 20 Dec 2026 05:28:00 GMT</pubDate>
-    </item>
   </channel>
 </rss>
