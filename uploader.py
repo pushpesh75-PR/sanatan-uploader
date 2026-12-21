@@ -28,7 +28,7 @@ def check(item):
         raise SystemExit(f"{item.get('key')}: missing {miss}")
     if len(item["title"]) > 100:
         raise SystemExit(f"{item['key']}: title {len(item['title'])} chars (max 100)")
-    if len(item["description"].encode("utf-8")) > 5000:
+    if len(item["description"]) > 5000:
         raise SystemExit(f"{item['key']}: description too long")
     if len(",".join(item.get("tags", []))) > 480:
         raise SystemExit(f"{item['key']}: tags too long")
