@@ -4,7 +4,8 @@ name = sys.argv[1]
 txt = open(f"img/{name}.txt", encoding="utf-8").read().strip().split("\n")
 model = "gemini-3.1-flash-image"
 if txt[0].startswith("#model="): model = txt[0][7:].strip(); txt = txt[1:]
-key = os.environ.get("GEMINI_API_KEY") or os.environ["GEMINI_API_KEY_2"]
+keys = [k for k in (os.environ.get("GEMINI_API_KEY_2"), os.environ.get("GEMINI_API_KEY")) if k]
+key = keys[0]
 body = {"contents": [{"parts": [{"text": "\n".join(txt)}]}],
         "generationConfig": {"responseModalities": ["IMAGE"], "imageConfig": {"aspectRatio": "16:9"}}}
 rq = urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
