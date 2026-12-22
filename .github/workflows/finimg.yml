@@ -1,0 +1,22 @@
+name: Gemini image
+on:
+  push:
+    branches: ["finimg/**"]
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY_2: ${{ secrets.GEMINI_API_KEY_2 }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p imgout && python3 finimg.py "${GITHUB_REF_NAME#finimg/}"
+      - if: always()
+        run: |
+          N=${GITHUB_REF_NAME#finimg/}
+          git config user.name "uploader-bot"; git config user.email "uploader-bot@users.noreply.github.com"
+          git checkout --orphan tmp; git rm -rqf --cached .; git add -f imgout; git commit -qm "finimg $N" || true
+          git push -f origin HEAD:refs/heads/finimg-out-$N
