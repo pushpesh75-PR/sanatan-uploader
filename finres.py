@@ -3,10 +3,7 @@ import json, os, sys, time, datetime, urllib.request, urllib.parse
 from uploader import service, retry
 name = sys.argv[1]
 out = {"generated": datetime.datetime.utcnow().isoformat(), "suggest": {}, "namecheck": {}, "handles": {}, "channels": [], "videos": [], "errors": []}
-SEEDS = ["paise kaise", "paise kaise bachaye", "paisa", "पैसे कैसे", "पैसे की बचत", "बचत कैसे करें", "लोन", "बैंक", "बैंक का नया नियम",
-  "loan kaise", "emi", "cibil score", "fd", "sip kya hai", "credit card", "upi new rule", "sarkari yojana paisa", "post office scheme",
-  "sukanya", "ppf", "atm new rule", "income tax", "finance in hindi", "finance kahani", "money cartoon hindi", "paise ki baat",
-  "share market kya hai", "gold rate", "fraud se kaise bache", "pension yojana"]
+SEEDS = ["finance news", "finance news hindi", "business news hindi", "aaj ki finance news", "paise ki khabar", "economy news hindi", "bank news today", "rbi news", "आज की बिजनेस न्यूज", "पैसे की खबर", "बैंक की खबर", "आसान भाषा में", "explained in hindi", "finance explained in hindi", "business news kahani", "news samjhaye"]
 for s in SEEDS:
     try:
         u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode({"client": "firefox", "ds": "yt", "hl": "hi", "gl": "IN", "q": s})
@@ -35,7 +32,7 @@ for h in ["@ChillarChacha", "@ChillerChacha", "@ChillarChachaOfficial", "@Chilla
     except Exception as e:
         out["errors"].append(f"handle {h}: {e}"[:160])
 ids = []
-for q in ["finance in hindi", "paise ki baat", "personal finance hindi", "finance cartoon hindi", "पैसे की जानकारी", "money explained hindi animation"]:
+for q in ["finance news explained hindi", "business news explained hindi", "आसान भाषा में फाइनेंस न्यूज", "economy explained hindi", "finance news hindi", "paisa news explained"]:
     try:
         ids += [i["id"]["channelId"] for i in search(q, type="channel", relevanceLanguage="hi") if i["id"]["channelId"] not in ids]
     except Exception as e:
