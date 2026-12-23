@@ -1,0 +1,26 @@
+name: Thumb benchmark
+on:
+  push:
+    branches: ["thumbbench/**"]
+permissions:
+  contents: write
+jobs:
+  r:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install google-api-python-client==2.151.0 google-auth==2.36.0
+      - run: python thumbbench.py "${GITHUB_REF_NAME#thumbbench/}"
+      - if: always()
+        run: |
+          N=${GITHUB_REF_NAME#thumbbench/}
+          git config user.name "uploader-bot"; git config user.email "uploader-bot@users.noreply.github.com"
+          git checkout --orphan tmp; git rm -rqf --cached .; git add -f thumbout; git commit -qm "thumbbench $N" || true
+          git push -f origin HEAD:refs/heads/thumbbench-out-$N
