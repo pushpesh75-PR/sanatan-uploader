@@ -3,7 +3,7 @@ import json, os, sys, time, datetime, urllib.request, urllib.parse
 from uploader import service, retry
 name = sys.argv[1]
 out = {"generated": datetime.datetime.utcnow().isoformat(), "suggest": {}, "namecheck": {}, "handles": {}, "channels": [], "videos": [], "errors": []}
-SEEDS = ["finance news", "finance news hindi", "business news hindi", "aaj ki finance news", "paise ki khabar", "economy news hindi", "bank news today", "rbi news", "आज की बिजनेस न्यूज", "पैसे की खबर", "बैंक की खबर", "आसान भाषा में", "explained in hindi", "finance explained in hindi", "business news kahani", "news samjhaye"]
+SEEDS = ["news explained in hindi", "business news explained", "finance news explained", "current affairs economy hindi", "news aasan bhasha mein", "पूरी खबर आसान भाषा में", "अर्थव्यवस्था समाचार", "business kahani", "case study hindi", "paisa news", "money news hindi", "बैंक का नया नियम आज से"]
 for s in SEEDS:
     try:
         u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode({"client": "firefox", "ds": "yt", "hl": "hi", "gl": "IN", "q": s})
@@ -21,39 +21,22 @@ def chans(ids):
              "views": int(c["statistics"].get("viewCount", 0)), "videos": int(c["statistics"].get("videoCount", 0))} for c in r.get("items", [])]
 def search(q, **kw):
     return retry(lambda: yt.search().list(part="snippet", q=q, regionCode="IN", maxResults=kw.pop("n", 10), **kw).execute()).get("items", [])
-for q in ["चिल्लर चाचा", "Chillar Chacha", "Chiller Chacha", "Chillar Uncle"]:
+ids = []; hits = {}; out["search"] = {}
+since30 = (datetime.datetime.utcnow() - datetime.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
+for q in ["finance news hindi", "business news explained hindi", "economy news hindi", "पैसे की खबर आसान भाषा में", "news explained in hindi money", "बैंक की खबर", "आर्थिक खबर कहानी", "finance news explained animation hindi"]:
     try:
-        out["namecheck"][q] = chans([i["id"]["channelId"] for i in search(q, type="channel", n=25)])
+        r = search(q, type="video", publishedAfter=since30, relevanceLanguage="hi", n=25)
+        v = [i["id"]["videoId"] for i in r]
+        x = retry(lambda: yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(v)).execute()).get("items", [])
+        out["search"][q] = [{"title": a["snippet"]["title"], "ch": a["snippet"]["channelId"], "channel": a["snippet"]["channelTitle"], "views": int(a["statistics"].get("viewCount", 0)), "desc": a["snippet"].get("description", "")[:700], "tags": a["snippet"].get("tags", [])[:25]} for a in x]
+        for a in x: hits[a["snippet"]["channelId"]] = hits.get(a["snippet"]["channelId"], 0) + 1
     except Exception as e:
-        out["errors"].append(f"name {q}: {e}"[:160])
-for h in ["@ChillarChacha", "@ChillerChacha", "@ChillarChachaOfficial", "@ChillarChachaHindi"]:
-    try:
-        out["handles"][h] = [c["id"] for c in yt.channels().list(part="id", forHandle=h).execute().get("items", [])]
-    except Exception as e:
-        out["errors"].append(f"handle {h}: {e}"[:160])
-ids = []
-for q in ["finance news explained hindi", "business news explained hindi", "आसान भाषा में फाइनेंस न्यूज", "economy explained hindi", "finance news hindi", "paisa news explained"]:
-    try:
-        ids += [i["id"]["channelId"] for i in search(q, type="channel", relevanceLanguage="hi") if i["id"]["channelId"] not in ids]
-    except Exception as e:
-        out["errors"].append(f"ch {q}: {e}"[:160])
+        out["errors"].append(f"s {q}: {e}"[:160])
+ids = sorted(hits, key=lambda k: -hits[k])[:100]
 for k in range(0, len(ids), 50):
     out["channels"] += chans(ids[k:k+50])
-out["channels"].sort(key=lambda c: -c["subs"])
-since = (datetime.datetime.utcnow() - datetime.timedelta(days=90)).strftime("%Y-%m-%dT%H:%M:%SZ")
-seen = set()
-for q in ["paise kaise bachaye", "बैंक का नया नियम", "loan emi hindi", "finance cartoon story hindi", "पैसे की कहानी", "post office scheme"]:
-    try:
-        v = [i["id"]["videoId"] for i in search(q, type="video", order="viewCount", publishedAfter=since, relevanceLanguage="hi") if i["id"]["videoId"] not in seen]
-        seen.update(v)
-        if v:
-            for x in retry(lambda: yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(v)).execute()).get("items", []):
-                out["videos"].append({"q": q, "title": x["snippet"]["title"], "channel": x["snippet"]["channelTitle"], "views": int(x["statistics"].get("viewCount", 0)),
-                    "dur": x["contentDetails"]["duration"], "tags": x["snippet"].get("tags", [])[:20], "desc": x["snippet"].get("description", "")[:600]})
-    except Exception as e:
-        out["errors"].append(f"v {q}: {e}"[:160])
-out["videos"].sort(key=lambda x: -x["views"])
-out["similar"] = chans(out["handles"].get("@ChillerChacha", [])) + [c for q,v in out["namecheck"].items() for c in v if "chillerchacha" in (str(c["handle"])+c["title"]).lower().replace(" ","") or "chillichacha" in c["title"].lower().replace(" ","").replace("-","")]
+for c in out["channels"]: c["hits"] = hits.get(c["id"], 0)
+out["channels"].sort(key=lambda c: (-c["hits"], -c["subs"]))
 d = f"finout/{name}"; os.makedirs(d, exist_ok=True)
 json.dump(out, open(d + "/research.json", "w"), ensure_ascii=False, indent=1)
 print(len(out["suggest"]), "suggest", len(out["channels"]), "channels", len(out["videos"]), "videos", out["errors"])
