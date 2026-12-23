@@ -1,0 +1,2 @@
+#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+अरे! सोना सस्ता हुआ... तो मेरी अम्मा के कंगन नीलाम हो जाएँगे क्या?
