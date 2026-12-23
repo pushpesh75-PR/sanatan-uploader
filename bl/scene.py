@@ -612,7 +612,7 @@ def frame(t):
         u=sm(0,4.75,t); setcam(lerp((.42,-2.25,1.50),(.22,-1.80,1.49),u),(-.22,0,1.33),lerp((55,),(62,),u)[0],1.0,(-.36,-.15,1.5))
     elif shot==1:
         u=sm(4.75,9.95,t); P=p
-        setcam(lerp((-.10,-2.55,1.62),(-.05,-2.12,1.55),u),lerp((0,-.15,1.37),(tuple(p)[0]*.5,-.2,1.35),u),lerp((55,),(61,),u)[0],1.4,tuple(p))
+        setcam(lerp((-.10,-2.55,1.62),(-.05,-2.14,1.55),u),lerp((0,-.15,1.335),(tuple(p)[0]*.3,-.2,1.335),u),lerp((46,),(47,),u)[0],1.4,tuple(p))
     elif shot==2:
         u=sm(9.95,12.6,t); setcam(lerp((-.30,-1.72,1.46),(-.24,-1.50,1.44),u),(.30,-.04,1.35),72,1.1,(.33,-.18,1.39))
     else:
@@ -640,5 +640,5 @@ if __name__=='__main__':
         os.makedirs('frames',exist_ok=True)
         cy.adaptive_threshold=.02
         sc.render.image_settings.file_format='JPEG'; sc.render.image_settings.quality=98
-        for f in range(shard,int(DUR*FPS),n):
+        for f in range(114+shard,239,n):
             t0=time.time(); render(f/FPS,os.path.abspath(f'frames/{f:04d}.jpg'),100,spp); print('F',f,round(time.time()-t0,1),flush=True)
