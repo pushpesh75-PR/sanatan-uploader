@@ -56,6 +56,7 @@ for q in ["paise kaise bachaye", "बैंक का नया नियम", "
     except Exception as e:
         out["errors"].append(f"v {q}: {e}"[:160])
 out["videos"].sort(key=lambda x: -x["views"])
+out["similar"] = chans(out["handles"].get("@ChillerChacha", [])) + [c for q,v in out["namecheck"].items() for c in v if "chillerchacha" in (str(c["handle"])+c["title"]).lower().replace(" ","") or "chillichacha" in c["title"].lower().replace(" ","").replace("-","")]
 d = f"finout/{name}"; os.makedirs(d, exist_ok=True)
 json.dump(out, open(d + "/research.json", "w"), ensure_ascii=False, indent=1)
 print(len(out["suggest"]), "suggest", len(out["channels"]), "channels", len(out["videos"]), "videos", out["errors"])
