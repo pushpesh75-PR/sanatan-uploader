@@ -1,4 +1,4 @@
-#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+#gemini voice=Charon model=gemini-2.5-flash-preview-tts
 Bua: चाचा! आपका दस ग्राम सोना पचास हज़ार सस्ता कैसे हुआ?
 Chacha: मौसी, दस ग्राम चौबीस carat सोना जनवरी में करीब पौने दो लाख था। इक्कीस दिसंबर को करीब सवा लाख था।
 Chacha: यानी करीब उनतीस percent की गिरावट। आज समझेंगे, क्यों गिरा, और आपकी शादी की खरीदारी में अब क्या करना है।

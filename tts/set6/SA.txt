@@ -1,4 +1,4 @@
-#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+#gemini voice=Charon model=gemini-2.5-flash-preview-tts
 Bua: आपका दस ग्राम सोना पचास हज़ार सस्ता, क्यों?
 Chacha: दस ग्राम चौबीस carat जनवरी के करीब पौने दो लाख से गिरकर करीब सवा लाख पर है। वजह, अमेरिका की बढ़ी ब्याज दर और महंगा dollar।
 Chacha: पर आगे का भाव कोई पक्का नहीं बता सकता। शादी का सोना लेना हो, तो टुकड़ों में लेना एक तरीका है।
