@@ -1,4 +1,4 @@
-#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+#gemini voice=Charon model=gemini-2.5-flash-preview-tts
 Chacha: आपकी पाँच हज़ार की SIP, बंद या चालू?
 Chacha: हिसाब देखो। पाँच हज़ार में, सौ के भाव पर पचास unit। अस्सी के भाव पर साढ़े बासठ।
 Bua: मतलब सस्ते में ज़्यादा?

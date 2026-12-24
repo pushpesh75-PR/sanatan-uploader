@@ -1,4 +1,4 @@
-#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+#gemini voice=Charon model=gemini-2.5-flash-preview-tts
 Chacha: SIP, यानी Systematic Investment Plan। हर महीने एक तय रकम mutual fund में। Mutual fund, यानी बहुत लोगों का पैसा मिलाकर, एक जानकार का बहुत सी कंपनियों में लगाना।
 Chacha: अब हिसाब देखो। Unit, यानी fund का एक टुकड़ा। तुम पाँच हज़ार लगाती हो। एक unit सौ रुपये की, तो पचास unit मिलीं।
 Chacha: अगले महीने भाव अस्सी हो गया। उसी पाँच हज़ार में साढ़े बासठ unit। सस्ते में ज़्यादा माल, जैसे टमाटर सस्ते हों तो थैला ज़्यादा भरता है।

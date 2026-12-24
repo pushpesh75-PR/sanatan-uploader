@@ -1,4 +1,4 @@
-#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+#gemini voice=Charon model=gemini-2.5-flash-preview-tts
 Chacha: तीस नवंबर के आपके एक लाख, आज कितने बचे?
 Chacha: Sensex के साथ चले हों, तो करीब छियानवे हज़ार सात सौ। Sensex यानी तीस बड़ी कंपनियों की टोकरी। पर तीस तारीख को बड़ी उछाल थी।
 Bua: पर क्यों?

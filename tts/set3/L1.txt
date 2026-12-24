@@ -1,4 +1,4 @@
-#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+#gemini voice=Charon model=gemini-2.5-flash-preview-tts
 Chacha: दूसरी वजह, bond yield। Bond, यानी सरकार को दिया उधार। Yield, यानी उस उधार पर मिलने वाली कमाई।
 Chacha: अमेरिका की सरकार को दस साल के लिए उधार दो, तो अभी करीब पाँच percent सालाना मिल रहा है, वो भी काफ़ी सुरक्षित माना जाता है।
 Bua: तो बड़े लोग सोचते होंगे, इतना जोखिम क्यों उठाएँ!
