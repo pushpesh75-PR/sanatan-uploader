@@ -1,4 +1,4 @@
-#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+#gemini voice=Charon model=gemini-2.5-flash-preview-tts
 EMI वही, फिर भी दो लाख से ज़्यादा extra भरने पड़ सकते हैं!
 मिसाल: बीस लाख का floating home loan, पंद्रह साल बाकी, ब्याज साढ़े आठ से नौ प्रतिशत।
 EMI वही रही और ब्याज नौ ही रहा, तो loan लगभग एक साल लंबा, और क़रीब दो लाख तीस हज़ार रुपये extra।
