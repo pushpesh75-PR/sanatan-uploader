@@ -1,2 +1,0 @@
-#gemini voice=Charon model=gemini-3.1-flash-tts-preview
-रुपया फिर फिसला! डॉलर तिरानवे रुपये के पास। क्यों?
