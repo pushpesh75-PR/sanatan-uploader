@@ -4,9 +4,11 @@ import os, sys, glob, json, base64, wave, time, urllib.request, re
 KEY = os.environ["GEMINI_API_KEY"]
 STYLE = os.environ.get("TTS_STYLE", "Read this Hindi script (with some English words) like a normal person talking naturally to a friend, calm and warm, steady everyday conversational pace. Not rushed, not slow, no dramatic announcer voice, no storytelling performance, no long pauses:")
 def tts(text, voice, model):
+    sc = ({"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": [{"speaker": n, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for n, v in (("Chacha", "Charon"), ("Bua", "Sulafat"))]}} if "Bua:" in text
+          else {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}})
     body = {"contents": [{"parts": [{"text": STYLE + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
-                                 "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+                                 "speechConfig": sc}}
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     for a in range(6):
         try:
