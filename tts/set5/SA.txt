@@ -1,6 +1,0 @@
-#gemini voice=Charon model=gemini-3.1-flash-tts-preview
-Bua: आपके पाँच सौ कटें, और SMS ही न आए?
-Chacha: एक जनवरी से पाँच सौ या उससे कम के लेन-देन पर SMS भेजना bank की मर्ज़ी होगी। पाँच सौ से ऊपर पर SMS ज़रूरी रहेगा।
-Chacha: बचाव आसान है। bank में email दर्ज करवाओ, क्योंकि email दिया हो तो हर लेन-देन की खबर mail पर आएगी।
-Chacha: UPI app की notification चालू रखो, और हफ़्ते में एक बार statement ज़रूर देखो।
-Chacha: घर के बड़ों को ये भेज दो। ऐसे ही हिसाब के लिए लाइक, फ़ॉलो और शेयर करो।
