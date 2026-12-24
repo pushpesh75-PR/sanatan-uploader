@@ -1,0 +1,2 @@
+#gemini voice=Zephyr model=gemini-3.1-flash-tts-preview
+अरे चाचा, जनवरी में चांदी ली थी, आज भाव पूछा तो होश उड़ गए!
