@@ -2,7 +2,7 @@
 Style prompt (storyteller) is prepended. Key from env GEMINI_API_KEY only."""
 import os, sys, glob, json, base64, wave, time, urllib.request, re
 KEY = os.environ["GEMINI_API_KEY"]
-STYLE = os.environ.get("TTS_STYLE", "Read aloud in Hindi like a warm, emotional, experienced Indian kathavachak telling a devotional story to a family: natural flowing pace, gentle pauses at commas and full stops, soft and heartfelt, never robotic, never rushed:")
+STYLE = os.environ.get("TTS_STYLE", "Read this Hindi script (with some English words) like a normal person talking naturally to a friend, calm and warm, steady everyday conversational pace. Not rushed, not slow, no dramatic announcer voice, no storytelling performance, no long pauses:")
 def tts(text, voice, model):
     body = {"contents": [{"parts": [{"text": STYLE + "\n\n" + text}]}],
             "generationConfig": {"responseModalities": ["AUDIO"],
@@ -14,9 +14,11 @@ def tts(text, voice, model):
             r = json.loads(urllib.request.urlopen(req, timeout=300).read())
             return base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
         except Exception as e:
-            msg = getattr(e, "read", lambda: b"")().decode()[:300] if hasattr(e, "read") else str(e)
+            msg = getattr(e, "read", lambda: b"")().decode()[:3000] if hasattr(e, "read") else str(e)
             print("retry", a, msg)
-            if "quota" in msg.lower() and "exceeded" in msg.lower(): return None
+            low = msg.lower()
+            if "perday" in low.replace("_", "").replace(" ", ""): return None
+            if "quota" in low: time.sleep(65); continue
             time.sleep(20 * (a + 1))
     print("::error::gemini quota/err, stopping; partial outputs kept"); return None
 name = sys.argv[1]; os.makedirs("ttsout", exist_ok=True)
@@ -32,4 +34,4 @@ for f in sorted(glob.glob(f"tts/{name}/*.txt")):
     pcm = tts("\n".join(lines).strip(), voice, model)
     if pcm is None: break
     with wave.open(out, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(24000); w.writeframes(pcm)
-    print(out, len(pcm) / 48000, "s"); time.sleep(4)
+    print(out, len(pcm) / 48000, "s"); time.sleep(25)
