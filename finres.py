@@ -1,31 +1,34 @@
-"""Topic research (read-only public data): what finance topics get views in India right now."""
-import json, os, sys, datetime, urllib.request, urllib.parse
+"""Metadata research (read-only): autocomplete, own video snippet, recent competitors."""
+import json, os, sys, urllib.request, urllib.parse
 from uploader import service, retry
 name = sys.argv[1]; d = f"finout/{name}"; os.makedirs(d, exist_ok=True)
-out = {"auto": {}, "videos": [], "errors": []}
-for s in ["चांदी क्यों","सोना क्यों","चांदी के भाव क्यों","सोना चांदी क्यों गिर","chandi kyu","sona kyu","silver price fall","why silver","why gold","चांदी में गिरावट","सोना सस्ता क्यों"]:
+out = {"auto": {}, "video": None, "uploads": [], "errors": []}
+seeds = ["new year bhajan","new year bhajan 2027","new year special bhajan","naya saal bhajan","naye saal ke bhajan","nav varsh bhajan",
+ "नए साल का भजन","नया साल 2027","नववर्ष भजन","1 january bhajan","31 december bhajan","bhakti mashup","devotional mashup",
+ "the devotional mashup","morning bhajan","सुबह के भजन","nonstop bhajan","new bhajan 2027","ganesh hanuman bhajan","bhakti jukebox"]
+for hl in ("hi","en"):
+    for s in seeds:
+        try:
+            u = f"https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&gl=IN&hl={hl}&q=" + urllib.parse.quote(s)
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20)
+            out["auto"][f"{hl}:{s}"] = json.loads(r.read().decode(r.headers.get_content_charset() or "utf-8"))[1]
+        except Exception as e: out["errors"].append(f"{s}: {e}"[:150])
+try:
+    yt = service()
+    v = retry(lambda: yt.videos().list(part="snippet,statistics,status", id="znXdiiJh94s").execute())["items"][0]
+    out["video"] = {"title": v["snippet"]["title"], "tags": v["snippet"].get("tags", []), "desc": v["snippet"]["description"],
+        "category": v["snippet"].get("categoryId"), "lang": v["snippet"].get("defaultLanguage"), "audio": v["snippet"].get("defaultAudioLanguage"),
+        "stats": v["statistics"]}
+    up = retry(lambda: yt.channels().list(part="contentDetails", mine=True).execute())["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    ids = [i["contentDetails"]["videoId"] for i in retry(lambda: yt.playlistItems().list(part="contentDetails", playlistId=up, maxResults=50).execute())["items"]]
+    for a in retry(lambda: yt.videos().list(part="snippet,statistics,contentDetails,status", id=",".join(ids)).execute())["items"]:
+        if a["status"]["privacyStatus"] != "public": continue
+        out["uploads"].append({"id": a["id"], "title": a["snippet"]["title"], "date": a["snippet"]["publishedAt"][:10],
+            "views": int(a["statistics"].get("viewCount", 0)), "dur": a["contentDetails"]["duration"]})
+except Exception as e: out["errors"].append(f"api: {e}"[:200])
+for vid in ["znXdiiJh94s","Xh6GJXYuz6w","RMHOaOsuS9E","n6JRwKGhukE","IWAn46sCGBI","r9OiqL93CII","Sleyz4bKm8Q","2ps6htLErPE"]:
     try:
-        u = "https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&gl=IN&hl=hi&q=" + urllib.parse.quote(s)
-        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=20)
-        out["auto"][s] = json.loads(r.read().decode(r.headers.get_content_charset() or "utf-8"))[1]
-    except Exception as e: out["errors"].append(f"{s}: {e}"[:150])
-yt = service(); ids = {}
-since = (datetime.datetime.utcnow() - datetime.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
-for q in ["चांदी क्यों गिर रही है","सोना क्यों गिर रहा है","सोना चांदी गिरावट की वजह","silver price crash explained hindi","why gold silver falling hindi","chandi kyu gir rahi hai","silver crash 2026 reason","सोना सस्ता क्यों हो रहा है"]:
-    try:
-        r = retry(lambda: yt.search().list(part="snippet", q=q, regionCode="IN", relevanceLanguage="hi", type="video", order="viewCount", publishedAfter=since, maxResults=25).execute())
-        for i in r.get("items", []): ids.setdefault(i["id"]["videoId"], q)
-    except Exception as e: out["errors"].append(f"{q}: {e}"[:150])
-L = list(ids)
-for k in range(0, len(L), 50):
-    r = retry(lambda: yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(L[k:k+50])).execute())
-    for a in r.get("items", []):
-        s = a["snippet"]
-        out["videos"].append({"id": a["id"], "q": ids[a["id"]], "title": s["title"], "channel": s["channelTitle"], "cid": s["channelId"], "date": s["publishedAt"][:10], "views": int(a["statistics"].get("viewCount", 0)), "dur": a["contentDetails"]["duration"], "tags": s.get("tags", [])[:20], "desc": s.get("description", "")[:500], "thumb": (s["thumbnails"].get("maxres") or s["thumbnails"].get("high") or s["thumbnails"]["default"])["url"]})
-out["videos"].sort(key=lambda v: -v["views"])
-C = list({v["cid"] for v in out["videos"][:50]})
-r = retry(lambda: yt.channels().list(part="statistics", id=",".join(C[:50])).execute())
-subs = {c["id"]: int(c["statistics"].get("subscriberCount", 0)) for c in r.get("items", [])}
-for v in out["videos"]: v["subs"] = subs.get(v["cid"])
+        urllib.request.urlretrieve(f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg", f"{d}/{vid}.jpg")
+    except Exception as e: out["errors"].append(f"{vid}: {e}"[:150])
 json.dump(out, open(d + "/research.json", "w"), ensure_ascii=False, indent=1)
-print(len(out["videos"]), out["errors"])
+print(len(out["auto"]), out["errors"])
