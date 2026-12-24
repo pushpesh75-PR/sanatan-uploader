@@ -1,31 +1,36 @@
-"""Topic research (read-only, public data): top rupee-fall videos + thumbnails."""
-import json, os, sys, datetime, urllib.request
+"""Topic research (read-only, public data): autocomplete + last-7-days videos for next-topic choice."""
+import json, os, sys, time, datetime, urllib.request, urllib.parse
 from uploader import service, retry
-name = sys.argv[1]; d = f"finout/{name}"; os.makedirs(d + "/th", exist_ok=True)
-yt = service(); out = {"videos": [], "errors": []}; ids = {}
-Q = ["रुपया क्यों गिर रहा है", "rupee vs dollar animation hindi", "महंगाई क्यों बढ़ रही है cartoon", "economy explained hindi animation", "rupee fall explained hindi", "dollar vs rupee hindi", "rupee record low", "डॉलर रुपया"]
-since = (datetime.datetime.utcnow() - datetime.timedelta(days=270)).strftime("%Y-%m-%dT%H:%M:%SZ")
-for q in Q:
+name = sys.argv[1]; d = f"finout/{name}"; os.makedirs(d, exist_ok=True)
+out = {"suggest": {}, "videos": [], "errors": []}
+for s in ["share market", "share market crash", "share market kyu gir raha hai", "शेयर बाजार", "sip", "mutual fund loss", "gold price", "सोने का भाव", "8th pay commission", "petrol price", "sensex"]:
     try:
-        r = retry(lambda: yt.search().list(part="snippet", q=q, regionCode="IN", type="video", order="viewCount", publishedAfter=since, videoDuration="medium", maxResults=25).execute())
-        for i in r.get("items", []): ids.setdefault(i["id"]["videoId"], q)
-    except Exception as e: out["errors"].append(f"{q}: {e}"[:200])
-L = list(ids)
-for k in range(0, len(L), 50):
-    r = retry(lambda: yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(L[k:k+50])).execute())
-    for a in r.get("items", []):
-        s = a["snippet"]
-        out["videos"].append({"id": a["id"], "q": ids[a["id"]], "title": s["title"], "channel": s["channelTitle"], "cid": s["channelId"], "date": s["publishedAt"][:10],
-            "views": int(a["statistics"].get("viewCount", 0)), "dur": a["contentDetails"]["duration"], "tags": s.get("tags", [])[:20], "desc": s.get("description", "")[:600],
-            "thumb": (s["thumbnails"].get("maxres") or s["thumbnails"].get("high") or s["thumbnails"]["default"])["url"]})
-out["videos"].sort(key=lambda v: -v["views"])
-C = list({v["cid"] for v in out["videos"][:40]})
-r = retry(lambda: yt.channels().list(part="statistics", id=",".join(C[:50])).execute())
-subs = {c["id"]: int(c["statistics"].get("subscriberCount", 0)) for c in r.get("items", [])}
-for n, v in enumerate(out["videos"]):
-    v["subs"] = subs.get(v["cid"])
-    if n < 48:
-        try: open(f"{d}/th/{n:02d}.jpg", "wb").write(urllib.request.urlopen(v["thumb"], timeout=20).read())
-        except Exception as e: out["errors"].append(str(e)[:100])
+        u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode({"client": "firefox", "ds": "yt", "hl": "hi", "gl": "IN", "q": s})
+        out["suggest"][s] = json.loads(urllib.request.urlopen(u, timeout=15).read().decode("utf-8", "ignore"))[1]
+    except Exception as e:
+        out["errors"].append(f"suggest {s}: {e}"[:160])
+    time.sleep(0.3)
+yt = service()
+since = (datetime.datetime.utcnow() - datetime.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+seen = set()
+for topic, q in [("market", "share market crash"), ("market", "शेयर बाजार क्यों गिरा"), ("gold", "gold price today"), ("paycomm", "8th pay commission"),
+                 ("petrol", "petrol diesel price"), ("sip", "sip mutual fund market crash")]:
+    try:
+        r = retry(lambda: yt.search().list(part="snippet", q=q, type="video", order="viewCount", publishedAfter=since,
+                                           regionCode="IN", relevanceLanguage="hi", maxResults=25).execute())
+        ids = [i["id"]["videoId"] for i in r.get("items", []) if i["id"]["videoId"] not in seen]
+        seen.update(ids)
+        if not ids: continue
+        vs = retry(lambda: yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids)).execute()).get("items", [])
+        chs = retry(lambda: yt.channels().list(part="statistics", id=",".join({v["snippet"]["channelId"] for v in vs})).execute()).get("items", [])
+        subs = {c["id"]: int(c["statistics"].get("subscriberCount", 0)) for c in chs}
+        for v in vs:
+            sn = v["snippet"]
+            out["videos"].append({"topic": topic, "id": v["id"], "title": sn["title"], "channel": sn["channelTitle"], "subs": subs.get(sn["channelId"]),
+                                  "published": sn["publishedAt"], "views": int(v["statistics"].get("viewCount", 0)), "dur": v["contentDetails"]["duration"],
+                                  "tags": sn.get("tags", [])[:25], "desc": sn.get("description", "")[:600]})
+    except Exception as e:
+        out["errors"].append(f"search {q}: {e}"[:160])
+out["videos"].sort(key=lambda x: -x["views"])
 json.dump(out, open(d + "/research.json", "w"), ensure_ascii=False, indent=1)
-print(len(out["videos"]), out["errors"])
+print(len(out["suggest"]), len(out["videos"]), out["errors"])
