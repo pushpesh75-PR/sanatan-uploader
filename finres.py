@@ -3,7 +3,7 @@ import json, os, sys, time, datetime, urllib.request, urllib.parse
 from uploader import service, retry
 name = sys.argv[1]; d = f"finout/{name}"; os.makedirs(d, exist_ok=True)
 out = {"suggest": {}, "videos": [], "errors": []}
-for s in ["share market kya hota hai", "sensex kya hota hai", "nifty kya", "fii kya hota hai", "bond yield", "sip kya hai", "share market girne", "market crash sip", "share market crash today reason", "share market kyu girta hai"]:
+for s in ["1 january 2027", "january 2027 se mehanga", "kya kya mehnga", "mehangai kyu badh rahi", "mehngai", "inflation kya hota hai", "8th pay commission", "repo rate", "gold rate kyu", "new rules 2027", "tv ac price hike", "car price hike 2027"]:
     try:
         u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode({"client": "firefox", "ds": "yt", "hl": "hi", "gl": "IN", "q": s})
         out["suggest"][s] = json.loads(urllib.request.urlopen(u, timeout=15).read().decode("utf-8", "ignore"))[1]
@@ -11,10 +11,9 @@ for s in ["share market kya hota hai", "sensex kya hota hai", "nifty kya", "fii 
         out["errors"].append(f"suggest {s}: {e}"[:160])
     time.sleep(0.3)
 yt = service()
-since = (datetime.datetime.utcnow() - datetime.timedelta(days=400)).strftime("%Y-%m-%dT%H:%M:%SZ")
+since = (datetime.datetime.utcnow() - datetime.timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
 seen = set()
-for topic, q in [("why", "share market kyu girta hai explained"), ("why", "शेयर बाजार क्यों गिरता है"), ("anim", "share market crash animation hindi"),
-                 ("anim", "share market explained cartoon hindi"), ("sip", "market crash me sip kya kare"), ("basic", "share market kya hota hai")]:
+for topic, q in [("price", "1 january 2027 se kya kya mehnga"), ("price", "महंगाई 2027 क्या महंगा होगा"), ("infl", "mehangai kyu badhti hai explained hindi"), ("infl", "inflation explained cartoon hindi"), ("pay", "8th pay commission salary latest"), ("repo", "repo rate EMI badhegi 2026"), ("gold", "gold rate crash December 2026"), ("rules", "new rules from 1 january 2027")]:
     try:
         r = retry(lambda: yt.search().list(part="snippet", q=q, type="video", order="viewCount", publishedAfter=since,
                                            regionCode="IN", relevanceLanguage="hi", maxResults=25).execute())
