@@ -3,7 +3,7 @@ import json, os, sys, time, datetime, urllib.request, urllib.parse
 from uploader import service, retry
 name = sys.argv[1]; d = f"finout/{name}"; os.makedirs(d, exist_ok=True)
 out = {"suggest": {}, "videos": [], "errors": []}
-for s in ["share market", "share market crash", "share market kyu gir raha hai", "शेयर बाजार", "sip", "mutual fund loss", "gold price", "सोने का भाव", "8th pay commission", "petrol price", "sensex"]:
+for s in ["share market kya hota hai", "sensex kya hota hai", "nifty kya", "fii kya hota hai", "bond yield", "sip kya hai", "share market girne", "market crash sip", "share market crash today reason", "share market kyu girta hai"]:
     try:
         u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode({"client": "firefox", "ds": "yt", "hl": "hi", "gl": "IN", "q": s})
         out["suggest"][s] = json.loads(urllib.request.urlopen(u, timeout=15).read().decode("utf-8", "ignore"))[1]
@@ -11,10 +11,10 @@ for s in ["share market", "share market crash", "share market kyu gir raha hai",
         out["errors"].append(f"suggest {s}: {e}"[:160])
     time.sleep(0.3)
 yt = service()
-since = (datetime.datetime.utcnow() - datetime.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+since = (datetime.datetime.utcnow() - datetime.timedelta(days=400)).strftime("%Y-%m-%dT%H:%M:%SZ")
 seen = set()
-for topic, q in [("market", "share market crash"), ("market", "शेयर बाजार क्यों गिरा"), ("gold", "gold price today"), ("paycomm", "8th pay commission"),
-                 ("petrol", "petrol diesel price"), ("sip", "sip mutual fund market crash")]:
+for topic, q in [("why", "share market kyu girta hai explained"), ("why", "शेयर बाजार क्यों गिरता है"), ("anim", "share market crash animation hindi"),
+                 ("anim", "share market explained cartoon hindi"), ("sip", "market crash me sip kya kare"), ("basic", "share market kya hota hai")]:
     try:
         r = retry(lambda: yt.search().list(part="snippet", q=q, type="video", order="viewCount", publishedAfter=since,
                                            regionCode="IN", relevanceLanguage="hi", maxResults=25).execute())
