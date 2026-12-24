@@ -3,7 +3,7 @@ import json, os, sys, time, datetime, urllib.request, urllib.parse
 from uploader import service, retry
 name = sys.argv[1]; d = f"finout/{name}"; os.makedirs(d, exist_ok=True)
 out = {"suggest": {}, "videos": [], "errors": []}
-for s in ["mehangai", "mehangai kyu", "महंगाई", "महंगाई क्यों", "1 january se", "biscuit packet", "ac price", "tv price", "car price", "shrinkflation", "inflation kya", "mehnga"]:
+for s in ["sona sasta", "सोना", "सोना क्यों गिर रहा है", "gold rate kyu", "gold price", "gold crash", "sone ka bhav", "सोने का भाव", "gold khareedna", "gold etf"]:
     try:
         u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode({"client": "firefox", "ds": "yt", "hl": "hi", "gl": "IN", "q": s})
         out["suggest"][s] = json.loads(urllib.request.urlopen(u, timeout=15).read().decode("utf-8", "ignore"))[1]
@@ -13,7 +13,7 @@ for s in ["mehangai", "mehangai kyu", "महंगाई", "महंगाई 
 yt = service()
 since = (datetime.datetime.utcnow() - datetime.timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
 seen = set()
-for topic, q in [("m", "महंगाई क्यों बढ़ रही है 2026"), ("m", "mehangai kyu badh rahi hai"), ("b", "biscuit packet chota shrinkflation hindi"), ("j", "1 january 2027 se mehanga TV AC car"), ("a", "महंगाई कार्टून animation hindi")]:
+for topic, q in [("g", "सोना क्यों गिर रहा है"), ("g", "gold rate kyu gir raha hai"), ("g", "gold price crash 2026 hindi"), ("g", "सोना सस्ता कब होगा 2027"), ("a", "gold cartoon animation explain hindi")]:
     try:
         r = retry(lambda: yt.search().list(part="snippet", q=q, type="video", order="viewCount", publishedAfter=since,
                                            regionCode="IN", relevanceLanguage="hi", maxResults=25).execute())
