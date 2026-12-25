@@ -3,7 +3,7 @@ import json, os, sys, time, datetime, urllib.request, urllib.parse
 from uploader import service, retry
 name = sys.argv[1]; d = f"finout/{name}"; os.makedirs(d, exist_ok=True)
 out = {"suggest": {}, "videos": [], "errors": []}
-for s in ["1 january 2027", "1 january se bank", "bank new rules", "बैंक के नए नियम", "bank sms", "bank fraud", "sona sasta", "gold rate kyu", "सोना सस्ता", "gold price", "gold khareedna", "home loan emi", "repo rate", "रेपो रेट", "emi kitni badhegi", "home loan prepayment", "rbi repo rate"]:
+for s in ["new year scam", "happy new year link", "apk file", "apk scam", "whatsapp scam", "नया साल 2027", "31 december", "online fraud se kaise bache", "cyber fraud", "1930"]:
     try:
         u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode({"client": "firefox", "ds": "yt", "hl": "hi", "gl": "IN", "q": s})
         out["suggest"][s] = json.loads(urllib.request.urlopen(u, timeout=15).read().decode("utf-8", "ignore"))[1]
@@ -11,9 +11,9 @@ for s in ["1 january 2027", "1 january se bank", "bank new rules", "बैंक
         out["errors"].append(f"suggest {s}: {e}"[:160])
     time.sleep(0.3)
 yt = service()
-since = (datetime.datetime.utcnow() - datetime.timedelta(days=45)).strftime("%Y-%m-%dT%H:%M:%SZ")
+since = (datetime.datetime.utcnow() - datetime.timedelta(days=400)).strftime("%Y-%m-%dT%H:%M:%SZ")
 seen = set()
-for topic, q in [("bank", "1 january se bank ke naye niyam"), ("emi", "home loan emi badhegi repo rate"), ("sona", "sona sasta kyu ho raha hai")]:
+for topic, q in [("apk", "apk file scam whatsapp bank account khali"), ("newyear", "happy new year link scam"), ("fraud", "online fraud se kaise bache")]:
     try:
         r = retry(lambda: yt.search().list(part="snippet", q=q, type="video", order="viewCount", publishedAfter=since,
                                            regionCode="IN", relevanceLanguage="hi", maxResults=25).execute())
