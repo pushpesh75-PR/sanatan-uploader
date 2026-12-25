@@ -29,8 +29,8 @@ jobs:
       BRANCH: ${{ github.event.inputs.branch || github.ref_name }}
       DRY_RUN: ${{ github.event.inputs.dry_run || '0' }}
       ASSET_DIR: batch
-      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID_CC }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET_CC }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN_CC }}
       EXPECT_CHANNEL: "चिल्लर चाचा|Chillar Chacha"
     steps:
