@@ -2,9 +2,7 @@ import json, os, sys, time, datetime, urllib.request, urllib.parse
 from uploader import service, retry
 name = sys.argv[1]; d = f"finout/{name}"; os.makedirs(d, exist_ok=True)
 out = {"suggest": {}, "videos": [], "errors": []}
-seeds = ["apk", "apk file", "apk scam", "apk fraud", "apk file se", "mobile hack", "whatsapp scam", "whatsapp apk", "new year scam",
-         "happy new year", "happy new year link", "new year 2027", "online fraud", "cyber fraud", "cyber crime", "bank fraud", "otp fraud",
-         "साइबर फ्रॉड", "मोबाइल हैक", "ऑनलाइन ठगी", "नया साल 2027", "1930", "rbi new rule", "scam alert"]
+seeds = ['rupee vs dollar', 'रुपया क्यों गिर रहा है', 'dollar rate', 'silver price', 'चांदी क्यों गिर रही है', 'chandi ka bhav', 'share market fall', 'शेयर बाजार क्यों गिर रहा है', 'sip', 'stock market crash', 'mahangai', 'महंगाई', 'shrinkflation', 'price hike 1 january', 'bank new rules', '1 january new rules', 'rbi new rules', 'bank new rules 2027', 'gold price', 'सोना सस्ता', 'sona ka bhav', 'gold rate today']
 for s in seeds:
     for hl in ("hi", "en"):
         try:
@@ -16,8 +14,7 @@ for s in seeds:
         time.sleep(0.2)
 yt = service()
 seen = {}
-for q, days in [("apk file scam", 30), ("apk fraud whatsapp", 30), ("new year scam", 30), ("cyber fraud hindi", 30), ("mobile hack apk", 30),
-                ("online fraud se kaise bache", 90), ("happy new year apk scam", 400), ("साइबर ठगी APK", 60)]:
+for q, days in [('rupee vs dollar hindi', 14), ('silver price fall hindi', 14), ('share market crash hindi', 10), ('महंगाई shrinkflation', 30), ('bank new rules 1 january 2027', 30), ('gold price fall hindi', 14), ('1 january se naye niyam', 20)]:
     try:
         since = (datetime.datetime.utcnow() - datetime.timedelta(days=days)).strftime("%Y-%m-%dT%H:%M:%SZ")
         r = retry(lambda: yt.search().list(part="snippet", q=q, type="video", order="viewCount", publishedAfter=since,
