@@ -1,0 +1,53 @@
+{
+ "5": {
+  "thumb": true,
+  "ai": true,
+  "privacy": "private",
+  "publishAt": "2026-12-26T12:30:00Z",
+  "title_ok": true,
+  "desc_ok": true,
+  "tags": true
+ },
+ "3": {
+  "thumb": true,
+  "ai": true,
+  "privacy": "private",
+  "publishAt": "2026-12-27T12:30:00Z",
+  "title_ok": true,
+  "desc_ok": true,
+  "tags": true
+ },
+ "6": {
+  "thumb": true,
+  "ai": true,
+  "privacy": "private",
+  "publishAt": "2026-12-28T12:30:00Z",
+  "title_ok": true,
+  "desc_ok": true,
+  "tags": true
+ },
+ "4": {
+  "err": "<HttpError 429 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=mwPba9XDE6k&alt=json&uploadType=media returned \"The user has uploaded too many thumbnails recently. Please try the request again later.\". Details: \"[{'message': 'The user has uploaded too many thum",
+  "privacy": "private",
+  "publishAt": null,
+  "title_ok": true,
+  "desc_ok": true,
+  "tags": true
+ },
+ "1": {
+  "err": "<HttpError 429 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=8MRQ-v-bJts&alt=json&uploadType=media returned \"The user has uploaded too many thumbnails recently. Please try the request again later.\". Details: \"[{'message': 'The user has uploaded too many thum",
+  "privacy": "private",
+  "publishAt": null,
+  "title_ok": true,
+  "desc_ok": true,
+  "tags": true
+ },
+ "2": {
+  "err": "<HttpError 429 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=nPNWWWfNl5o&alt=json&uploadType=media returned \"The user has uploaded too many thumbnails recently. Please try the request again later.\". Details: \"[{'message': 'The user has uploaded too many thum",
+  "privacy": "private",
+  "publishAt": null,
+  "title_ok": true,
+  "desc_ok": true,
+  "tags": true
+ }
+}
