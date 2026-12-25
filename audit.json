@@ -1,0 +1,44 @@
+{
+ "1": {
+  "title_ok": false,
+  "desc_ok": false,
+  "tags_ok": false,
+  "privacy": "private",
+  "publishAt": null
+ },
+ "2": {
+  "title_ok": false,
+  "desc_ok": false,
+  "tags_ok": false,
+  "privacy": "private",
+  "publishAt": null
+ },
+ "3": {
+  "title_ok": false,
+  "desc_ok": false,
+  "tags_ok": false,
+  "privacy": "private",
+  "publishAt": null
+ },
+ "4": {
+  "title_ok": false,
+  "desc_ok": false,
+  "tags_ok": false,
+  "privacy": "private",
+  "publishAt": null
+ },
+ "5": {
+  "title_ok": true,
+  "desc_ok": true,
+  "tags_ok": true,
+  "privacy": "private",
+  "publishAt": null
+ },
+ "6": {
+  "title_ok": false,
+  "desc_ok": false,
+  "tags_ok": false,
+  "privacy": "private",
+  "publishAt": null
+ }
+}
