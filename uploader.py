@@ -49,6 +49,18 @@ def service():
     return build("youtube", "v3", credentials=creds, cache_discovery=False)
 
 
+def check_channel(yt):
+    """Refuse to touch a channel other than the one this workflow is for (env EXPECT_CHANNEL)."""
+    want = os.environ.get("EXPECT_CHANNEL")
+    if not want:
+        return
+    got = [c["snippet"]["title"] for c in yt.channels().list(part="snippet", mine=True).execute().get("items", [])]
+    log(f"token channel: {got}")
+    norm = lambda x: "".join(x.lower().split())
+    if not any(norm(w) in norm(g) for w in want.split("|") for g in got):
+        raise SystemExit(f"WRONG CHANNEL: token is for {got}, expected {want}. Nothing uploaded.")
+
+
 def retry(fn, tries=5):
     from googleapiclient.errors import HttpError
     for i in range(tries):
@@ -150,7 +162,7 @@ def main():
         return
     os.makedirs("uploaded", exist_ok=True)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    yt = service(); pl = {}
+    yt = service(); check_channel(yt); pl = {}
     for it in items:
         k = it["key"]
         if k in state:
