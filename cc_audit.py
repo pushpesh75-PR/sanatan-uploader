@@ -1,14 +1,16 @@
 import json, uploader as u
 yt = u.service(); u.check_channel(yt)
-out = {}
-c = yt.channels().list(part="snippet,status,brandingSettings,statistics,contentDetails", mine=True).execute()
-out["channel"] = c.get("items")
-up = c["items"][0]["contentDetails"]["relatedPlaylists"]["uploads"]
-for k, f in {
-    "uploads": lambda: yt.playlistItems().list(part="snippet,status", playlistId=up, maxResults=10).execute(),
-    "playlists": lambda: yt.playlists().list(part="snippet", mine=True, maxResults=20).execute(),
-    "sections": lambda: yt.channelSections().list(part="snippet", mine=True).execute(),
-}.items():
-    try: out[k] = f().get("items")
-    except Exception as e: out[k] = "ERR " + str(e)[:300]
+V = "V6N9UUjfsnY"; out = {}
+def get():
+    return yt.videos().list(part="status,recordingDetails", id=V).execute()["items"][0]
+out["before"] = get()
+s = out["before"]["status"]
+for name, part, body in [
+    ("loc", "recordingDetails", {"recordingDetails": u.rec_details({"lat": 20.5937, "lng": 78.9629, "desc": "India"})}),
+    ("ai", "status", {"status": {"privacyStatus": "private", "publishAt": s["publishAt"], "license": s["license"],
+        "embeddable": s["embeddable"], "publicStatsViewable": s["publicStatsViewable"],
+        "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}})]:
+    try: out[name] = yt.videos().update(part=part, body=dict(id=V, **body)).execute()
+    except Exception as e: out[name] = "ERR " + str(e)[:400]
+out["after"] = get()
 json.dump(out, open("audit.json", "w"), ensure_ascii=False, indent=1)
