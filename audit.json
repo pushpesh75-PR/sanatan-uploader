@@ -1,0 +1,55 @@
+{
+ "before": {
+  "kind": "youtube#video",
+  "etag": "Lna74Yl7XUmIUy-ii2T1yD6fQn4",
+  "id": "V6N9UUjfsnY",
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-25T12:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "recordingDetails": {}
+ },
+ "loc": {
+  "kind": "youtube#video",
+  "etag": "8XFqan0ILNJrdUB-UfF-ukJhcUE",
+  "id": "V6N9UUjfsnY",
+  "recordingDetails": {}
+ },
+ "ai": {
+  "kind": "youtube#video",
+  "etag": "ThGZP7VVLeScQzWVrp8ZRZkgCmY",
+  "id": "V6N9UUjfsnY",
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-25T12:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "selfDeclaredMadeForKids": false,
+   "containsSyntheticMedia": true
+  }
+ },
+ "after": {
+  "kind": "youtube#video",
+  "etag": "Lna74Yl7XUmIUy-ii2T1yD6fQn4",
+  "id": "V6N9UUjfsnY",
+  "status": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "publishAt": "2026-12-25T12:30:00Z",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": true,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "recordingDetails": {}
+ }
+}
