@@ -1,59 +1,40 @@
-"""Finance topic research (read-only, public data): autocomplete + Trends + top YouTube videos/thumbnails.
-usage: python finres.py <name>   -> finout/<name>/{research.json, thumbs/*.jpg}"""
-import json, os, sys, time, datetime, urllib.request, urllib.parse
+"""Publish-time study of Indian Hindi finance videos (read-only public data)."""
+import json, os, re, sys, datetime as dt, statistics as st
 from uploader import service, retry
-name = sys.argv[1]
-out = {"generated": datetime.datetime.utcnow().isoformat(), "suggest": {}, "trends": {}, "videos": [], "errors": []}
-SEEDS = ["गोल्ड लोन", "गोल्ड लोन नीलामी", "सोना गिरा", "gold loan", "gold loan auction", "gold loan margin call",
-         "gold loan kya hai", "सोने का भाव", "gold price kyu gir raha hai", "gold loan notice", "gold loan nilami",
-         "home loan emi", "repo rate", "fd rates", "itr 31 december"]
-for s in SEEDS:
-    for lang in ("hi", "en"):
+name = sys.argv[1]; yt = service(); errors = []
+Q = ["paisa kaise bachaye", "loan kaise le", "share market hindi", "personal finance hindi", "fraud se kaise bache", "cyber fraud hindi",
+     "बैंक का नया नियम", "महंगाई क्यों बढ़ रही है", "सोना चांदी भाव क्यों", "finance explained hindi animation", "money story hindi cartoon",
+     "EMI credit card hindi", "post office scheme hindi", "UPI new rules hindi", "online fraud alert hindi", "mutual fund SIP hindi"]
+ch = set()
+for q in Q:
+    for order in ("relevance", "viewCount"):
         try:
-            u = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(
-                {"client": "firefox", "ds": "yt", "hl": lang, "gl": "IN", "q": s})
-            out["suggest"][f"{lang}|{s}"] = json.loads(urllib.request.urlopen(u, timeout=15).read().decode("utf-8", "ignore"))[1]
-        except Exception as e:
-            out["errors"].append(f"suggest {s}: {e}"[:160])
-        time.sleep(0.3)
-try:
-    from pytrends.request import TrendReq
-    pt = TrendReq(hl="hi-IN", tz=330)
-    for g in (["gold loan", "gold loan auction", "gold price", "home loan emi", "fd rates"],
-              ["गोल्ड लोन", "सोने का भाव", "gold loan notice", "repo rate", "gold rate today"]):
-        for gprop in ("youtube", ""):
-            try:
-                pt.build_payload(g, timeframe="today 3-m", geo="IN", gprop=gprop)
-                df = pt.interest_over_time()
-                out["trends"][f"{gprop or 'web'}|{','.join(g)}"] = {"dates": [str(d.date()) for d in df.index],
-                                                                   **{k: [int(x) for x in df[k]] for k in g}}
-            except Exception as e:
-                out["errors"].append(f"trends {g} {gprop}: {e}"[:160])
-            time.sleep(8)
-except Exception as e:
-    out["errors"].append(f"pytrends: {e}"[:160])
-yt = service()
-since = (datetime.datetime.utcnow() - datetime.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
-seen = set()
-for q in ["गोल्ड लोन नीलामी", "gold loan auction", "सोना गिरा गोल्ड लोन", "gold loan margin call notice", "gold price crash india"]:
+            r = retry(lambda: yt.search().list(part="snippet", q=q, type="video", order=order, regionCode="IN", relevanceLanguage="hi",
+                                               publishedAfter="2026-01-01T00:00:00Z", maxResults=50).execute())
+            ch.update(i["snippet"]["channelId"] for i in r["items"])
+        except Exception as e: errors.append(f"search {q}: {e}"[:200])
+ch = sorted(ch); info = {}
+for i in range(0, len(ch), 50):
+    for c in retry(lambda: yt.channels().list(part="snippet,statistics,contentDetails", id=",".join(ch[i:i+50])).execute()).get("items", []):
+        info[c["id"]] = {"title": c["snippet"]["title"], "subs": int(c["statistics"].get("subscriberCount", 0)),
+                         "up": c["contentDetails"]["relatedPlaylists"]["uploads"], "country": c["snippet"].get("country", "")}
+keep = {k: v for k, v in info.items() if v["subs"] >= 1000 and v["country"] in ("", "IN")}
+rows = []
+for cid, c in keep.items():
+    ids, tok = [], None
     try:
-        r = retry(lambda: yt.search().list(part="snippet", q=q, type="video", order="viewCount", publishedAfter=since,
-                                           regionCode="IN", maxResults=10).execute())
-        ids = [i["id"]["videoId"] for i in r.get("items", []) if i["id"]["videoId"] not in seen]
-        seen.update(ids)
-        if not ids: continue
-        for v in retry(lambda: yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids)).execute()).get("items", []):
-            out["videos"].append({"q": q, "id": v["id"], "title": v["snippet"]["title"], "channel": v["snippet"]["channelTitle"],
-                                  "published": v["snippet"]["publishedAt"], "views": int(v["statistics"].get("viewCount", 0)),
-                                  "dur": v["contentDetails"]["duration"], "tags": v["snippet"].get("tags", [])[:15]})
-    except Exception as e:
-        out["errors"].append(f"search {q}: {e}"[:160])
-out["videos"].sort(key=lambda x: -x["views"])
-d = f"finout/{name}"; os.makedirs(d + "/thumbs", exist_ok=True)
-for v in out["videos"][:15]:
-    for qn in ("maxresdefault", "hqdefault"):
-        try:
-            open(f"{d}/thumbs/{v['id']}.jpg", "wb").write(urllib.request.urlopen(f"https://i.ytimg.com/vi/{v['id']}/{qn}.jpg", timeout=20).read()); break
-        except Exception: pass
-json.dump(out, open(d + "/research.json", "w"), ensure_ascii=False, indent=1)
-print(len(out["suggest"]), "suggest", len(out["trends"]), "trends", len(out["videos"]), "videos", out["errors"])
+        for _ in range(4):
+            r = retry(lambda: yt.playlistItems().list(part="contentDetails", playlistId=c["up"], maxResults=50, pageToken=tok).execute())
+            ids += [x["contentDetails"]["videoId"] for x in r["items"]]; tok = r.get("nextPageToken")
+            if not tok: break
+        for i in range(0, len(ids), 50):
+            for v in retry(lambda: yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids[i:i+50])).execute()).get("items", []):
+                m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", v["contentDetails"].get("duration", "PT0S"))
+                d, h, mi, s = (int(x or 0) for x in m.groups())
+                rows.append({"c": cid, "id": v["id"], "p": v["snippet"]["publishedAt"], "v": int(v["statistics"].get("viewCount", 0)),
+                             "s": d*86400+h*3600+mi*60+s, "t": v["snippet"]["title"][:90], "subs": c["subs"]})
+    except Exception as e: errors.append(f"ch {cid}: {e}"[:200])
+os.makedirs(f"finout/{name}", exist_ok=True)
+json.dump({"channels": keep, "rows": rows, "errors": errors[:40], "generated": dt.datetime.utcnow().isoformat()},
+          open(f"finout/{name}/research.json", "w"), ensure_ascii=False)
+print(len(keep), "channels", len(rows), "videos", len(errors), "errors")
