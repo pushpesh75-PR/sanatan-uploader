@@ -1,0 +1,68 @@
+{
+ "set4": {
+  "title": "महंगाई क्यों बढ़ रही है? Shrinkflation, EMI और घर का बजट",
+  "before": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "err": "<HttpError 429 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=mwPba9XDE6k&alt=json&uploadType=media returned \"The user has uploaded too many thumbnails recently. Please try the request again later.\". Details: \"[{'message': 'The user has uploaded too many thumbnails recently. Please try the request again later.', 'domain': 'youtube.thumbnail', 'reason': 'upl",
+  "after": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  }
+ },
+ "set1": {
+  "title": "Rupee vs Dollar: रुपया क्यों गिर रहा है? आपकी EMI पर असर",
+  "before": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "err": "<HttpError 429 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=8MRQ-v-bJts&alt=json&uploadType=media returned \"The user has uploaded too many thumbnails recently. Please try the request again later.\". Details: \"[{'message': 'The user has uploaded too many thumbnails recently. Please try the request again later.', 'domain': 'youtube.thumbnail', 'reason': 'upl",
+  "after": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  }
+ },
+ "set2": {
+  "title": "Silver Price Fall: चांदी क्यों गिरी? 4 बड़ी वजहें",
+  "before": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  },
+  "err": "<HttpError 429 when requesting https://youtube.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=nPNWWWfNl5o&alt=json&uploadType=media returned \"The user has uploaded too many thumbnails recently. Please try the request again later.\". Details: \"[{'message': 'The user has uploaded too many thumbnails recently. Please try the request again later.', 'domain': 'youtube.thumbnail', 'reason': 'upl",
+  "after": {
+   "uploadStatus": "processed",
+   "privacyStatus": "private",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  }
+ }
+}
