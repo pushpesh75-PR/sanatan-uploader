@@ -1,0 +1,23 @@
+{
+ "NEvhSgWOGeQ": {
+  "skipped": {
+   "uploadStatus": "processed",
+   "privacyStatus": "public",
+   "license": "youtube",
+   "embeddable": true,
+   "publicStatsViewable": false,
+   "madeForKids": false,
+   "selfDeclaredMadeForKids": false
+  }
+ },
+ "Q8KJbaKR0QU": {
+  "before": "2026-12-27T12:30:00Z",
+  "after": "2026-12-27T09:30:00Z",
+  "ai": true
+ },
+ "hEYMrtTrx3A": {
+  "before": "2026-12-28T12:30:00Z",
+  "after": "2026-12-28T09:30:00Z",
+  "ai": true
+ }
+}
