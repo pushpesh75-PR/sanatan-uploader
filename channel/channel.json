@@ -1,7 +1,7 @@
 {
  "channel": {
   "kind": "youtube#channel",
-  "etag": "heQNl7gw8SQOx77hZLAmaEKnsis",
+  "etag": "fIzdhWsRhm6QZ8AxkOmxYTQxkwM",
   "id": "UC2WozyXJURXw3zCGNJ32pgw",
   "snippet": {
    "title": "TheSanatanBeat",
@@ -33,23 +33,25 @@
    "country": "IN"
   },
   "statistics": {
-   "viewCount": "188763",
-   "subscriberCount": "358",
+   "viewCount": "274786",
+   "subscriberCount": "1100",
    "hiddenSubscriberCount": false,
-   "videoCount": "136"
+   "videoCount": "155"
   },
   "topicDetails": {
    "topicIds": [
-    "/m/098wr",
     "/m/028sqc",
     "/m/06bvp",
-    "/m/04rlf"
+    "/m/04rlf",
+    "/m/098wr",
+    "/m/01k8wb"
    ],
    "topicCategories": [
-    "https://en.wikipedia.org/wiki/Society",
     "https://en.wikipedia.org/wiki/Music_of_Asia",
     "https://en.wikipedia.org/wiki/Religion",
-    "https://en.wikipedia.org/wiki/Music"
+    "https://en.wikipedia.org/wiki/Music",
+    "https://en.wikipedia.org/wiki/Society",
+    "https://en.wikipedia.org/wiki/Knowledge"
    ]
   },
   "status": {
@@ -75,17 +77,73 @@
  },
  "playlists": [
   {
-   "id": "PLWC4HYXjMcNU",
-   "title": "गीता ज्ञान | Geeta Gyan",
+   "id": "PLNrrydq51y7A",
+   "title": "New Year Special Bhakti Songs",
    "description": "",
-   "count": 38,
+   "count": 0,
    "privacy": "public"
   },
   {
-   "id": "PLBfSziZOOPMg",
-   "title": "भगवद्गीता | Bhagavad Gita",
+   "id": "PLX0o7cNXPeAY",
+   "title": "DJ Bhakti Songs",
    "description": "",
    "count": 0,
+   "privacy": "public"
+  },
+  {
+   "id": "PLHDPJ9triCPQ",
+   "title": "भगवान हनुमान | Hanuman Bhajan",
+   "description": "",
+   "count": 0,
+   "privacy": "public"
+  },
+  {
+   "id": "PLa8LEu4p-p88",
+   "title": "हनुमान भजन | Hanuman Bhajan",
+   "description": "",
+   "count": 0,
+   "privacy": "public"
+  },
+  {
+   "id": "PLHphQ4eEjMjw",
+   "title": "New Year Special Bhajans & Devotional Songs 2027",
+   "description": "🙏 **New Year Special Bhajans & Devotional Songs | नववर्ष 2027 विशेष भजन** 🌸\n\nWelcome the New Year with devotion, positivity and divine blessings!\n\nThis playlist brings together special Hindi devotional songs, bhajans and spiritual music to make the beginning of 2027 peaceful, joyful and auspicious.\n\nListen to beautiful bhajans dedicated to Maa Saraswati, Lord Ganesha, Maa Lakshmi, Lord Shiva, Lord Vishnu and other Hindu deities. May the coming year bring knowledge, wisdom, good health, happiness, prosperity and peace to every home.\n\n✨ Start your mornings with devotion.\n🙏 Welcome every new beginning with God's blessings.\n🌸 Share these devotional songs with your family and loved ones.\n\nMay 2027 be filled with faith, positivity and new hopes!\n\n**जय श्री राम | हर हर महादेव | जय माँ सरस्वती** 🙏\n\nSubscribe to **TheSanatanBeats** for more Hindi bhajans, devotional songs, Hindu festival specials and spiritual music.\n\n#NewYear2027 #NewYearBhajan #HindiBhajan #DevotionalSongs #TheSanatanBeat",
+   "count": 8,
+   "privacy": "public"
+  },
+  {
+   "id": "PLYLvCly4n5vo",
+   "title": "काल भैरव | Kaal Bhairav Songs & Mantra",
+   "description": "",
+   "count": 0,
+   "privacy": "public"
+  },
+  {
+   "id": "PLDioEMhKM3t4",
+   "title": "भगवान शिव | Shiv Bhajan",
+   "description": "",
+   "count": 1,
+   "privacy": "public"
+  },
+  {
+   "id": "PLRxZ9Q6XgDTQ",
+   "title": "शिव श्लोक और भजन | Shiv Shloka Bhajan",
+   "description": "",
+   "count": 0,
+   "privacy": "public"
+  },
+  {
+   "id": "PLbuQAB_MSBD4",
+   "title": "मकर संक्रांति 2027 | Makar Sankranti 2027",
+   "description": "",
+   "count": 1,
+   "privacy": "public"
+  },
+  {
+   "id": "PLWC4HYXjMcNU",
+   "title": "गीता ज्ञान | Geeta Gyan",
+   "description": "",
+   "count": 46,
    "privacy": "public"
   },
   {
@@ -99,7 +157,7 @@
    "id": "PLBn4tZUX8c1g",
    "title": "भगवद्गीता श्लोक अर्थ सहित | Bhagavad Gita",
    "description": "",
-   "count": 4,
+   "count": 5,
    "privacy": "public"
   },
   {
