@@ -1,0 +1,6 @@
+#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+Bua: आपके खाते से पाँच सौ कटें, और SMS ही न आए?
+Chacha: हो सकता है। कई banks पाँच सौ तक के SMS बंद कर रहे हैं। H D F C एक जनवरी से U P I पर, I C I C I सात जनवरी से, और Axis पंद्रह जनवरी से।
+Bua: तो पता कैसे चलेगा?
+Chacha: अपने bank का message पढ़ो, क्योंकि हर bank अलग है। email जुड़वाओ, और रोज़ app की history देखो।
+Chacha: घर वालों को भेजो। लाइक, फ़ॉलो और शेयर करो।
