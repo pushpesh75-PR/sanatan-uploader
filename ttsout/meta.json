@@ -1,0 +1,435 @@
+{
+ "model": "gemini-3.5-flash",
+ "items": [
+  {
+   "key": "BANK1",
+   "title": "rbi new rules: 1 January 2027 से ₹500 वाले SMS का नियम",
+   "hashtags": [
+    "#rbi",
+    "#rbinewrules",
+    "#bankrules",
+    "#personalfinance",
+    "#banking"
+   ],
+   "evidence": [
+    "rbi new rules"
+   ]
+  },
+  {
+   "key": "BZ1",
+   "title": "share market kyu gir raha hai: Sensex गिरा तो ₹1 लाख का क्या हुआ?",
+   "hashtags": [
+    "#sharemarket",
+    "#stockmarket",
+    "#sensex",
+    "#investing",
+    "#nifty"
+   ],
+   "evidence": [
+    "share market kyu gir raha hai"
+   ]
+  },
+  {
+   "key": "BZ2",
+   "title": "sip band karne ka tarika या गिरते बाज़ार में SIP चालू रखें?",
+   "hashtags": [
+    "#sip",
+    "#mutualfunds",
+    "#sharemarket",
+    "#sipinvestment",
+    "#investing"
+   ],
+   "evidence": [
+    "sip band karne ka tarika"
+   ]
+  },
+  {
+   "key": "AC",
+   "title": "ac price hike: क्या AC, TV और Fridge महंगे होने वाले हैं?",
+   "hashtags": [
+    "#acpricehike",
+    "#mehangai",
+    "#inflation",
+    "#appliances",
+    "#personalfinance"
+   ],
+   "evidence": [
+    "ac price hike"
+   ]
+  },
+  {
+   "key": "BIS",
+   "title": "shrinkflation explained in hindi: ₹10 वाले बिस्कुट के पैकेट का सच",
+   "hashtags": [
+    "#shrinkflation",
+    "#mehangai",
+    "#biscuitweight",
+    "#inflation",
+    "#consumerawareness"
+   ],
+   "evidence": [
+    "shrinkflation explained in hindi"
+   ]
+  },
+  {
+   "key": "GOLD1",
+   "title": "sone ka bhav: सोना ₹50,000 सस्ता क्यों हुआ?",
+   "hashtags": [
+    "#sonekabhav",
+    "#goldprice",
+    "#goldrate",
+    "#goldinvestment",
+    "#gold"
+   ],
+   "evidence": [
+    "sone ka bhav"
+   ]
+  },
+  {
+   "key": "GOLD2",
+   "title": "gold price: सुनार के बिल में बनवाई और GST का हिसाब",
+   "hashtags": [
+    "#goldprice",
+    "#goldrate",
+    "#goldbuying",
+    "#jewellerybill",
+    "#gst"
+   ],
+   "evidence": [
+    "gold price"
+   ]
+  },
+  {
+   "key": "RU1",
+   "title": "rupee vs dollar: महंगा डॉलर आपकी जेब पर कैसे असर करता है?",
+   "hashtags": [
+    "#rupeevsdollar",
+    "#dollarrate",
+    "#indianrupee",
+    "#economy",
+    "#inflation"
+   ],
+   "evidence": [
+    "rupee vs dollar"
+   ]
+  },
+  {
+   "key": "RU2",
+   "title": "rbi new rules: ब्याज बढ़े तो Home Loan पर कितना असर पड़ेगा?",
+   "hashtags": [
+    "#rbinewrules",
+    "#homeloan",
+    "#emi",
+    "#interestrates",
+    "#personalfinance"
+   ],
+   "evidence": [
+    "rbi new rules"
+   ]
+  },
+  {
+   "key": "CH1",
+   "title": "chandi ka bhav: एक दिन में 25% से ज़्यादा क्यों गिरी चांदी?",
+   "hashtags": [
+    "#chandikabhav",
+    "#silverprice",
+    "#silverrate",
+    "#margin",
+    "#preciousmetals"
+   ],
+   "evidence": [
+    "chandi ka bhav"
+   ]
+  },
+  {
+   "key": "CH2",
+   "title": "chandi kyu gir raha hai: चांदी की कमी के बावजूद भाव क्यों गिरा?",
+   "hashtags": [
+    "#chandikyugirrahahai",
+    "#silverprice",
+    "#silverrate",
+    "#commoditymarket",
+    "#mcx"
+   ],
+   "evidence": [
+    "chandi kyu gir raha hai"
+   ]
+  },
+  {
+   "key": "L_BAZAAR",
+   "title": "share market kyu gir raha hai: शेयर बाज़ार में गिरावट और SIP का सच",
+   "hashtags": [
+    "#sharemarket",
+    "#stockmarket",
+    "#sensex",
+    "#nifty",
+    "#sipinvestment"
+   ],
+   "tags": [
+    "share market kyu gir raha hai",
+    "share market",
+    "share market news",
+    "share market live",
+    "share market basics for beginners",
+    "share market kaise sikhe",
+    "share market kya hai",
+    "sip band kaise kare",
+    "sip band karne ka tarika",
+    "sensex crash",
+    "nifty fall",
+    "stock market crash",
+    "share market downfall hindi",
+    "share market update",
+    "share market app"
+   ],
+   "evidence": [
+    "share market kyu gir raha hai"
+   ]
+  },
+  {
+   "key": "L_GOLD",
+   "title": "gold rate kyu gir raha hai: सोना सस्ता क्यों हुआ और शादी वाले क्या करें?",
+   "hashtags": [
+    "#goldrate",
+    "#goldprice",
+    "#goldratekyugirrahahai",
+    "#sonekabhav",
+    "#goldinvestment"
+   ],
+   "tags": [
+    "gold rate kyu gir raha hai",
+    "gold price",
+    "sone ka bhav",
+    "gold price today news",
+    "gold rate forecast",
+    "gold buying tips",
+    "24 carat gold price",
+    "gold rate prediction 2027",
+    "gold crash alert",
+    "gold jewellery bill",
+    "gold making charges",
+    "gold gst calculation",
+    "gold investment in hindi",
+    "gold loan rules",
+    "ibja gold rate"
+   ],
+   "evidence": [
+    "gold rate kyu gir raha hai"
+   ]
+  },
+  {
+   "key": "L_MAHANGAI",
+   "title": "shrinkflation explained in hindi: महंगाई क्यों बढ़ रही है और EMI पर असर?",
+   "hashtags": [
+    "#shrinkflation",
+    "#mehangai",
+    "#inflation",
+    "#biscuitweight",
+    "#rbi"
+   ],
+   "tags": [
+    "shrinkflation explained in hindi",
+    "shrinkflation",
+    "mehangai",
+    "shrinkflation india",
+    "biscuit weight",
+    "ac price hike",
+    "mehangai par nibandh",
+    "cpi inflation hindi",
+    "rbi repo rate hike",
+    "home loan emi hike",
+    "food inflation india",
+    "rising prices india",
+    "inflation explained in hindi",
+    "household budget tips",
+    "shrinkflation examples"
+   ],
+   "evidence": [
+    "shrinkflation explained in hindi"
+   ]
+  },
+  {
+   "key": "L_RUPEE",
+   "title": "rupya kyu gir raha hai: Rupee vs Dollar की पूरी कहानी और आपकी EMI",
+   "hashtags": [
+    "#rupeevsdollar",
+    "#rupee",
+    "#dollarrate",
+    "#indianeconomy",
+    "#inflation"
+   ],
+   "tags": [
+    "rupya kyu gir raha hai",
+    "rupee vs dollar",
+    "dollar rate",
+    "rupee vs dollar latest news",
+    "dollar rate today in indian rupees",
+    "indian rupee vs us dollar",
+    "crude oil price impact",
+    "forex reserves india",
+    "rbi repo rate",
+    "inflation impact hindi",
+    "emi increase reason",
+    "indian economy news",
+    "bharat ka rupya kyu gir raha hai",
+    "rupee vs dollar history",
+    "dollar rate in india"
+   ],
+   "evidence": [
+    "rupya kyu gir raha hai"
+   ]
+  },
+  {
+   "key": "L_SILVER",
+   "title": "chandi kyu gir raha hai: चांदी क्यों गिरी? जानिए 4 बड़ी वजहें",
+   "hashtags": [
+    "#silverprice",
+    "#chandikabhav",
+    "#chandi",
+    "#silverrate",
+    "#mcx"
+   ],
+   "tags": [
+    "chandi kyu gir raha hai",
+    "chandi ka bhav",
+    "silver price",
+    "silver price today",
+    "chandi ka bhav kya hai",
+    "silver price news",
+    "mcx silver rate",
+    "silver market analysis",
+    "why silver price is falling",
+    "silver rate drop",
+    "precious metals india",
+    "silver investment strategy",
+    "chandi ka bhav aaj ka",
+    "silver price predictions",
+    "chandi ka bhav kitna hai"
+   ],
+   "evidence": [
+    "chandi kyu gir raha hai"
+   ]
+  },
+  {
+   "key": "L_SET8",
+   "title": "plastic note in india: क्या ₹10 का नोट बंद होगा? RBI का नया अपडेट",
+   "hashtags": [
+    "#plasticnote",
+    "#polymernote",
+    "#rbi",
+    "#rbinews",
+    "#indiancurrency"
+   ],
+   "tags": [
+    "plastic note in india",
+    "plastic note",
+    "plastic notes",
+    "plastic note news",
+    "polymer note",
+    "polymer notes in india",
+    "plastic note kab tak chalega",
+    "plastic currency notes",
+    "rbi new currency",
+    "rbi plastic notes",
+    "10 rupees plastic note",
+    "20 rupees plastic note",
+    "polymer banknotes india",
+    "rbi currency update",
+    "indian rupee update"
+   ],
+   "evidence": [
+    "plastic note in india"
+   ]
+  },
+  {
+   "key": "S8A",
+   "title": "plastic note: क्या आपका ₹10 का नोट बंद होने वाला है?",
+   "hashtags": [
+    "#plasticnote",
+    "#rbi",
+    "#indiancurrency",
+    "#moneynews",
+    "#polymernote"
+   ],
+   "evidence": [
+    "plastic note"
+   ]
+  },
+  {
+   "key": "S8B",
+   "title": "polymer notes: क्या नया प्लास्टिक नोट प्रेस की गर्मी से सिकुड़ जाएगा?",
+   "hashtags": [
+    "#polymernotes",
+    "#plasticnote",
+    "#rbi",
+    "#moneytips",
+    "#currency"
+   ],
+   "evidence": [
+    "polymer notes"
+   ]
+  },
+  {
+   "key": "L_SET9",
+   "title": "whatsapp sim binding rules: क्या 1 जनवरी 2027 से बंद होगा WhatsApp?",
+   "hashtags": [
+    "#whatsapp",
+    "#simbinding",
+    "#whatsappsimbinding",
+    "#1january2027",
+    "#cybersafety"
+   ],
+   "tags": [
+    "whatsapp sim binding",
+    "sim binding",
+    "sim binding kya hota hai",
+    "whatsapp sim binding rules",
+    "whatsapp sim binding kaise kare",
+    "whatsapp sim binding india rule",
+    "whatsapp new rules 2027",
+    "1 january 2027 whatsapp rule",
+    "whatsapp band ho gaya chalu kaise kare",
+    "whatsapp logout rule",
+    "sim binding rules",
+    "dot sim binding",
+    "whatsapp telegram sim binding",
+    "sim binding failed",
+    "sim binding for mobile banking"
+   ],
+   "evidence": [
+    "whatsapp sim binding rules"
+   ]
+  },
+  {
+   "key": "S9A",
+   "title": "whatsapp sim binding: क्या 1 जनवरी से WhatsApp बंद हो जाएगा?",
+   "hashtags": [
+    "#whatsappsimbinding",
+    "#whatsapp",
+    "#simbinding",
+    "#cybersafety",
+    "#whatsapprules"
+   ],
+   "evidence": [
+    "whatsapp sim binding"
+   ]
+  },
+  {
+   "key": "S9B",
+   "title": "whatsapp band: SIM निकालने पर क्या WhatsApp अटकेगा?",
+   "hashtags": [
+    "#whatsappband",
+    "#whatsapp",
+    "#simbinding",
+    "#whatsappnews",
+    "#cybersafety"
+   ],
+   "evidence": [
+    "whatsapp band"
+   ]
+  }
+ ],
+ "log": [
+  "gemini-3.5-flash: HTTP Error 503: Service Unavailable"
+ ]
+}
