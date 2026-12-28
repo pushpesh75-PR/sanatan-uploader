@@ -1,0 +1,29 @@
+#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+Bua: मेरा भतीजा तो यही करता है!
+Chacha: तो WhatsApp की settings में Change number से नया नंबर डलवाओ।
+Bua: अपना नंबर देखूँ कैसे?
+Chacha: WhatsApp की settings खोलो और अपने नाम पर दबाओ। वहाँ नंबर दिखेगा। उसे फ़ोन में लगी SIM के नंबर से मिलाओ।
+Chacha: तीसरा, जिनकी SIM बंद हो गई। recharge नहीं हुआ और नंबर कट गया, तो मुश्किल आ सकती है।
+Chacha: कई बुज़ुर्ग WhatsApp एक नंबर पर रखते हैं और बात दूसरे से करते हैं। WhatsApp वाले नंबर का recharge और validity आज ही देख लो।
+Bua: और दो SIM वाले फ़ोन?
+Chacha: नंबर वाली SIM उसी फ़ोन में लगी रहे। app को कोई दिक्कत दिखी, तो वो screen पर बताएगा।
+Bua: मेरा बेटा Dubai में है। भारत के नंबर से WhatsApp चलाता है।
+Chacha: सरकार ने पहले निर्देश में साफ़ कहा था, भारतीय SIM फ़ोन में लगी हो तो roaming पर असर नहीं। SIM निकालकर रख दी, तो दिक्कत हो सकती है।
+Bua: और laptop वाला WhatsApp?
+Chacha: वो चलता रहेगा, अगर SIM वाले फ़ोन से link है। laptop में SIM नहीं चाहिए।
+Bua: सुना था, हर छह घंटे में logout होगा?
+Chacha: ये पहले निर्देश में था। बाद में इसे बदल दिया गया। अब खतरा दिखने पर logout हो सकता है, तय घंटे पर नहीं।
+Bua: अब वो घर-दुकान वाला तरीका बताओ।
+Chacha: एक ही WhatsApp दो फ़ोन पर। SIM एक फ़ोन में, और वही account बिना SIM वाले दूसरे फ़ोन या tablet पर linked।
+Bua: हाँ! दुकान वाले फ़ोन पर यही है।
+Chacha: इस पर सरकार की नई जानकारी में साफ़ जवाब नहीं है। इसलिए SIM वाला फ़ोन पास और चालू रखो, और app का message ध्यान से पढ़ो।
+Bua: तो आज मुझे क्या करना है?
+Chacha: पाँच काम। एक, देखो कि WhatsApp किस नंबर पर है। दो, उस नंबर की SIM इसी फ़ोन में रखो और चालू रखो।
+Chacha: तीन, WhatsApp update करो, और SIM की permission असली app के popup में ही दो, किसी link से नहीं। चार, chat का backup ले लो।
+Bua: backup कैसे लूँ?
+Chacha: settings में Chats खोलो, फिर Chat backup, और Back up दबाओ। कुछ अटक भी गया, तो पुरानी बातें और order की list बची रहेगी।
+Chacha: पाँचवाँ सबसे ज़रूरी। कोई call करे कि SIM verify करने के लिए OTP बताओ या link दबाओ, तो मत करना। जाँच app खुद करता है।
+Bua: ठीक है, आज ही देखती हूँ मेरा नंबर कौन सा लगा है।
+Chacha: शाबाश। और आप बताओ, आपका WhatsApp उसी फ़ोन में है जिसमें SIM है? हाँ या ना, comment में लिखो।
+Chacha: तो याद रखो। सबका WhatsApp एक साथ बंद नहीं होगा। पर नंबर वाली SIM नहीं मिली और message अनदेखा किया, तो रुक सकता है। आज के दो minute बाद की परेशानी बचाएँगे।
+Chacha: video काम का लगा तो like करो, channel subscribe करो, और घर के बड़ों को भेजो, इससे पहले कि उनका WhatsApp अटके।
