@@ -1,0 +1,6 @@
+#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+Bua: आपने WhatsApp वाली SIM निकालकर अलमारी में रख दी है?
+Chacha: तो ध्यान दो। एक जनवरी वाले नए नियम में, app को वो SIM फ़ोन में नहीं मिली, तो पहले message, फिर रोक, और logout भी हो सकता है।
+Bua: और विदेश वाले, या laptop पर चलाने वाले?
+Chacha: भारतीय SIM फ़ोन में लगी और चालू हो, तो roaming पर असर नहीं। laptop वाला WhatsApp, SIM वाले फ़ोन से link होने पर चलता रहेगा।
+Chacha: ये video अपनों को भेजो। लाइक, फ़ॉलो और शेयर करो।

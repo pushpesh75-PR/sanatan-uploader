@@ -1,0 +1,6 @@
+#gemini voice=Charon model=gemini-3.1-flash-tts-preview
+Bua: क्या एक जनवरी से आपका WhatsApp बंद हो जाएगा?
+Chacha: पुराना account एकदम से बंद नहीं होगा। पर app जाँचेगा कि नंबर वाली SIM फ़ोन में है या नहीं।
+Bua: और नहीं मिली तो?
+Chacha: पहले message, फिर रोक, और logout भी हो सकता है। सही SIM लगाकर दोबारा login हो सकता है। आज ही देखो, आपका WhatsApp किस नंबर पर है।
+Chacha: घर वालों को भेजो। लाइक, फ़ॉलो और शेयर करो।
