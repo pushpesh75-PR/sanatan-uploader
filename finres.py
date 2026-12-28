@@ -14,7 +14,6 @@ yt = service()
 since = (datetime.datetime.utcnow() - datetime.timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%SZ")
 seen = set()
 for topic, q in [("sms", "SMS अलर्ट बंद 500"), ("sms", "bank sms alert band 1 january"), ("upi", "upi new rules 1 january 2027"), ("fraud", "rbi fraud refund 25000"), ("gold", "सोना 2027 में 2 लाख"), ("pay", "8th pay commission latest news")]:
-                 ("anim", "share market explained cartoon hindi"), ("sip", "market crash me sip kya kare"), ("basic", "share market kya hota hai")]:
     try:
         r = retry(lambda: yt.search().list(part="snippet", q=q, type="video", order="viewCount", publishedAfter=since,
                                            regionCode="IN", relevanceLanguage="hi", maxResults=25).execute())
