@@ -1,7 +1,7 @@
 {
  "channel": {
   "kind": "youtube#channel",
-  "etag": "MuEjZOw0hVIxiXQia1nqLDkL9i0",
+  "etag": "0_eMZ_K-mlYGDN3_qTu2oQvn2fk",
   "id": "UC2WozyXJURXw3zCGNJ32pgw",
   "snippet": {
    "title": "TheSanatanBeat",
@@ -34,24 +34,24 @@
   },
   "statistics": {
    "viewCount": "347297",
-   "subscriberCount": "1460",
+   "subscriberCount": "1480",
    "hiddenSubscriberCount": false,
    "videoCount": "158"
   },
   "topicDetails": {
    "topicIds": [
-    "/m/01k8wb",
-    "/m/04rlf",
-    "/m/06bvp",
     "/m/028sqc",
-    "/m/098wr"
+    "/m/06bvp",
+    "/m/04rlf",
+    "/m/098wr",
+    "/m/01k8wb"
    ],
    "topicCategories": [
-    "https://en.wikipedia.org/wiki/Knowledge",
-    "https://en.wikipedia.org/wiki/Music",
-    "https://en.wikipedia.org/wiki/Religion",
     "https://en.wikipedia.org/wiki/Music_of_Asia",
-    "https://en.wikipedia.org/wiki/Society"
+    "https://en.wikipedia.org/wiki/Religion",
+    "https://en.wikipedia.org/wiki/Music",
+    "https://en.wikipedia.org/wiki/Society",
+    "https://en.wikipedia.org/wiki/Knowledge"
    ]
   },
   "status": {
@@ -115,7 +115,7 @@
    "id": "PLHphQ4eEjMjw",
    "title": "New Year Special Bhajans & Devotional Songs 2027",
    "description": "🙏 **New Year Special Bhajans & Devotional Songs | नववर्ष 2027 विशेष भजन** 🌸\n\nWelcome the New Year with devotion, positivity and divine blessings!\n\nThis playlist brings together special Hindi devotional songs, bhajans and spiritual music to make the beginning of 2027 peaceful, joyful and auspicious.\n\nListen to beautiful bhajans dedicated to Maa Saraswati, Lord Ganesha, Maa Lakshmi, Lord Shiva, Lord Vishnu and other Hindu deities. May the coming year bring knowledge, wisdom, good health, happiness, prosperity and peace to every home.\n\n✨ Start your mornings with devotion.\n🙏 Welcome every new beginning with God's blessings.\n🌸 Share these devotional songs with your family and loved ones.\n\nMay 2027 be filled with faith, positivity and new hopes!\n\n**जय श्री राम | हर हर महादेव | जय माँ सरस्वती** 🙏\n\nSubscribe to **TheSanatanBeats** for more Hindi bhajans, devotional songs, Hindu festival specials and spiritual music.\n\n#NewYear2027 #NewYearBhajan #HindiBhajan #DevotionalSongs #TheSanatanBeat",
-   "count": 14,
+   "count": 16,
    "privacy": "public"
   },
   {
