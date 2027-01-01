@@ -1,0 +1,14 @@
+name: Commons photo fetch
+on: { push: { branches: ["commons/**"] } }
+permissions: { contents: write }
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fetch_commons.py
+      - run: |
+          git config user.name "uploader-bot"; git config user.email "uploader-bot@users.noreply.github.com"
+          git checkout --orphan out; git rm -rqf --cached .; git add photos; git commit -qm photos
+          git push -f origin HEAD:refs/heads/commonsout-${GITHUB_REF_NAME#commons/}
